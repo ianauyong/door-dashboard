@@ -98,13 +98,17 @@ button.warn span{opacity:.7}
 
 .side{grid-column:3;grid-row:1/span 2;display:flex;flex-direction:column;gap:10px;min-height:0}
 .mtr{flex:none}
+#mtr-rows{min-height:0;overflow:auto}
+.mtr .walk-key{margin-left:auto;font-size:12px;color:var(--soon);white-space:nowrap}
+@media (orientation:landscape){ .mtr{max-height:60%} }
 .mtr .stn{font-size:14px;color:var(--muted);margin-top:4px}
 .mtr .tr{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:8px;align-items:center;padding:2px 0}
 .mtr .bar{height:18px;border-radius:3px}
 .mtr .to{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mtr .t{font-family:var(--display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.mtr .t{display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--display);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .mtr .t .first{color:var(--soon)}
 .mtr .t .rest{color:var(--muted);font-size:.8em}
+.mtr .t .walk{color:var(--soon);box-shadow:inset 0 0 0 1px currentColor;border-radius:4px;padding:0 2px}
 .mtr .delay{font-size:12px;font-weight:600;color:var(--amber)}
 .cal{padding:10px 12px 6px;flex:1}
 .cal iframe{flex:1;width:100%;border:0;border-radius:8px;margin-top:4px}
@@ -451,7 +455,7 @@ body.night #dim{opacity:.65;pointer-events:auto}
   <main class="main" id="main">
     <div class="side">
       <section class="col mtr">
-        <h2>MTR</h2>
+        <h2>MTR <span class="walk-key" id="mtrWalkKey"></span></h2>
         <div id="mtr-rows"><div class="msg">Loading trains…</div></div>
       </section>
       <section class="col cal" id="calbox" tabindex="0" role="button" aria-label="Today's calendar. Tap an event for details, anywhere else for the next three weeks. Tap and hold to customise.">
@@ -1655,6 +1659,8 @@ $("holiday").addEventListener("keydown", e => { if (e.key === "Enter" || e.key =
 $("holClose").onclick = () => $("holOverlay").classList.remove("open");
 
 /* ---- MTR ---- */
+const MTR_WALK_MINUTES = 10;
+$("mtrWalkKey").textContent = `${MTR_WALK_MINUTES}+ min outlined`;
 const mtrSchedule = (line, sta) => getJSON(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${line}&sta=${sta}`);
 async function loadMTR(){
   const out = [], t0 = Date.now();
@@ -1670,12 +1676,24 @@ async function loadMTR(){
       const dirs = st.dir === "UP" || st.dir === "DOWN" ? [st.dir] : ["DOWN","UP"];
       let shown = 0;
       for (const dir of dirs){
-        const trains = (d[dir] || []).filter(t => t.valid !== "N").slice(0,2);
-        if (!trains.length) continue;
-        shown++;
-        const dest = MTR_NAMES[trains[0].dest] || trains[0].dest;
-        const mins = trains.map((t,k) => `<span class="${k ? "rest" : "first"}">${Number(t.ttnt) <= 0 ? "Now" : Number(t.ttnt)}</span>`).join(" ");
-        out.push(`<div class="tr"><span class="bar" style="background:${L.color}"></span><span class="to">to ${esc(dest)}</span><span class="t">${mins} <span class="rest">min</span></span></div>`);
+        const destinations = new Map();
+        for (const train of (d[dir] || [])){
+          const minutes = /^-?\d+$/.test(String(train.ttnt).trim()) ? Number(train.ttnt) : NaN;
+          if (train.valid === "N" || !train.dest || !Number.isFinite(minutes)) continue;
+          if (!destinations.has(train.dest)) destinations.set(train.dest, []);
+          destinations.get(train.dest).push(minutes);
+        }
+        for (const [code, times] of destinations){
+          shown++;
+          const dest = MTR_NAMES[code] || code;
+          const mins = times.map((minutes, index) => {
+            const classes = [index === 0 ? "first" : "rest"];
+            if (minutes >= MTR_WALK_MINUTES) classes.push("walk");
+            return `<span class="${classes.join(" ")}">${minutes <= 0 ? "Now" : minutes}</span>`;
+          }).join("");
+          const unit = times.some(minutes => minutes > 0) ? '<span class="rest">min</span>' : "";
+          out.push(`<div class="tr"><span class="bar" style="background:${L.color}"></span><span class="to" title="to ${esc(dest)}">to ${esc(dest)}</span><span class="t">${mins}${unit}</span></div>`);
+        }
       }
       if (!shown) out.push(`<div class="msg">No trains due right now</div>`);
     } catch {
@@ -2498,7 +2516,7 @@ const TOUR = [
   { el: "#holiday", title: "Public holidays", text: "The next public holiday and how far away it is. Tap for the full list, with long weekends marked." },
   { el: "#wxBox", title: "Weather", text: "Tap for today, tomorrow and the week ahead. When there's a warning, tap its tag for the Observatory's full statement." },
   { el: ".bus", title: "Bus panels", text: "Tap for the next three buses, tap and hold to change routes and stops.", keys: () => [keyRow(KEY.next, "Next bus, live"), keyRow(KEY.soon, "Two minutes or less"), keyRow(KEY.sched, "Timetable estimate"), keyRow(KEY.stale, "Out of date"), keyRow(KEY.night, "Overnight route")] },
-  { el: "#mtrBox", title: "MTR", text: "Next trains at your stations. Tap and hold to choose stations and directions." },
+  { el: "#mtrBox", title: "MTR", text: "Upcoming trains at your stations. Outlined times leave at least 10 minutes to walk. Tap and hold to choose stations and directions." },
   { el: "#calbox", title: "Calendar", text: "Tap an event for details, anywhere else for the next three weeks. Tap and hold to choose what it shows.", keys: () => [keyRow(KEY.calNow, "Happening now"), keyRow(KEY.calSoon, "Starting within 15 minutes")] },
   { el: ".bottom", title: "Buttons", text: "Switch each aircon on or off, or all of them at once. More has Refresh, How to use, this tour and Settings.", keys: () => [keyRow(KEY.acOn, "That aircon is on")] }
 ];

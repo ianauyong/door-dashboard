@@ -110,8 +110,102 @@ button.warn span{opacity:.7}
 .mtr .t .rest{color:var(--muted);font-size:.8em}
 .mtr .t .walk{color:var(--soon);box-shadow:inset 0 0 0 1px currentColor;border-radius:4px;padding:0 2px}
 .mtr .delay{font-size:12px;font-weight:600;color:var(--amber)}
+.markets{flex:none;padding-top:8px;padding-bottom:7px}
+.markets h2{justify-content:space-between}
+.market-basis{color:var(--muted);font-size:11px;font-weight:500;text-align:right}
+.market-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;min-height:25px;border-top:1px solid var(--line);font-size:14px}
+.market-label{min-width:0;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.market-label b{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.market-symbol{flex:none;color:var(--muted);font-size:11px}
+.market-label small{min-width:0;flex:1 1 0;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:11px}
+.market-quote{display:grid;grid-template-columns:11ch 7ch;align-items:baseline;gap:6px;text-align:right;font-variant-numeric:tabular-nums}
+.market-price{color:var(--text);font-weight:600;white-space:nowrap}
+.market-move{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+
+.side{min-width:0}
+
+.sports-fixtures{flex:none;padding:7px 10px 6px}
+.sports-tile{width:100%;border:0;background:none;color:var(--text);padding:0;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation}
+.sports-tile:focus-visible{outline:2px solid var(--soon);outline-offset:2px}
+.sports-tile-heading{display:flex;justify-content:space-between;margin:0 0 2px;font-size:16px;font-weight:600}
+.sports-tile-heading span{color:var(--soon);font-size:13px}
+.sports-tile-row{display:flex;align-items:baseline;gap:6px;min-width:0;min-height:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.4}
+.sports-tile-row b{white-space:nowrap;font-weight:600}
+.sports-tile-row span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.sports-dialog.overlay{padding:clamp(14px,3vw,40px)}
+.sports-dialog .sports-shell{width:min(100%,1160px);margin:0 auto;min-height:0;display:flex;flex-direction:column;flex:1}
+.sports-dialog .ov-head{align-items:flex-start;margin:0 0 16px;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.sports-dialog .ov-head h2{font:600 clamp(25px,3vw,40px)/1.12 var(--display);margin:0}
+.sports-dialog .ov-head .btn{margin-left:auto;padding-inline:16px;min-height:44px}
+.sports-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:clamp(12px,2vw,22px);overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable}
+.sports-board section{min-width:0}
+.sports-board h3{font-size:17px;margin:0 0 8px}
+.sports-board h3 span{color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;margin-left:4px}
+.sports-game-list{display:grid;gap:7px}
+.sports-match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,auto) minmax(0,1fr);align-items:center;gap:7px 10px;padding:10px 11px 9px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-decoration:none;min-width:0}
+.sports-match.next{background:linear-gradient(125deg,color-mix(in srgb,var(--amber) 12%,var(--panel)),var(--panel) 80%);border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
+.sports-match:focus-visible{outline:2px solid var(--soon);outline-offset:-2px}
+.sports-match:hover{border-color:var(--muted)}
+.sports-match-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:15px;color:var(--muted);font-size:11px;font-weight:600}
+.sports-match-head span:first-child{overflow-wrap:anywhere}
+.sports-match-head span:last-child{font-size:13px;line-height:1}
+.sports-match.next .sports-match-head span:first-child{color:var(--amber)}
+.sports-team{min-width:0;overflow-wrap:anywhere;font-size:clamp(13px,1.7vw,16px);line-height:1.15;font-weight:650}
+.sports-team small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin:0 0 3px}
+.sports-team.away{text-align:right}
+.sports-kick{text-align:center;line-height:1.07;white-space:nowrap}
+.sports-kick strong{display:block;color:var(--text);font:600 clamp(18px,2.6vw,28px)/1.08 var(--display);font-variant-numeric:tabular-nums}
+.sports-kick small{color:var(--muted);font-size:10px}
+.sports-kick.final strong{color:var(--soon)}
+.sports-match-meta{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.24;overflow-wrap:anywhere}
+.sports-board .sports-note{font-size:13px;color:var(--muted);margin:4px 0}
+.sports-board .sports-status{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px;line-height:1.35}
+@media (max-width:680px){.sports-board{grid-template-columns:minmax(0,1fr)}.sports-dialog .ov-head{margin-bottom:10px}}
+
+.market-move.up{color:var(--soon)}
+.market-move.down{color:var(--red)}
+.market-headline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;width:100%;min-height:44px;margin-top:3px;padding:4px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:600 13px var(--font);cursor:pointer;touch-action:manipulation}
+.market-headline small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px;font-weight:500}
+.market-headline .story{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.market-headline .chevron{font-size:22px;color:var(--soon)}
+.market-headline:focus-visible,.market-filters button:focus-visible{outline:2px solid var(--soon);outline-offset:2px}
+
+.market-row{width:100%;padding:0;border-width:1px 0 0;border-style:solid;border-color:var(--line);background:none;color:var(--text);font-family:var(--font);text-align:left;cursor:pointer;touch-action:manipulation}
+.market-row:hover{background:var(--field)}
+.market-row:focus-visible,.market-chart-link:focus-visible,.market-chart-canvas:focus-visible{outline:2px solid var(--soon);outline-offset:1px}
+.market-chart-link{border:0;background:none;padding:3px 0 3px 6px;color:var(--soon);font:600 12px var(--font);cursor:pointer}
+.market-chart-panel{width:min(100%,1100px);align-self:center;display:flex;flex-direction:column;gap:8px;min-height:0;flex:1;overflow:auto}
+.market-chart-toolbar{display:flex;flex-wrap:wrap;gap:5px}
+.market-chart-toolbar .btn{padding:6px 10px;min-height:40px;font-size:14px}
+.market-chart-toolbar [aria-pressed="true"]{background:var(--plate);color:var(--plate-ink)}
+.market-chart-readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-height:27px;font-variant-numeric:tabular-nums}
+.market-chart-readout strong{font-size:22px;color:var(--text)}
+.market-chart-readout .market-move{font-size:16px}
+.market-chart-note{font-size:13px;color:var(--muted);margin:0}
+.market-chart-plot{background:var(--panel);border-radius:12px;min-height:170px;flex:1;position:relative}
+.market-chart-canvas{width:100%;height:100%;display:block;position:absolute;inset:0;border-radius:12px;touch-action:pan-y}
+.market-chart-panel [hidden]{display:none}
+
+.market-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.market-filters [aria-pressed="true"]{background:var(--plate);color:var(--plate-ink)}
+.market-stories{overflow:auto;min-height:0;flex:1;padding:0 3px}
+.market-stories article{padding:12px 0;border-top:1px solid var(--line)}
+.market-stories a{color:var(--text);font-size:17px;text-decoration-color:var(--muted);text-underline-offset:3px}
+.market-stories p,.market-news-status{color:var(--muted);font-size:13px;margin:4px 0}
+@media (orientation:landscape){
+  .side .mtr{flex:0 1 auto;min-height:64px;max-height:45%}
+  .side .cal{min-height:92px}
+}
 .cal{padding:10px 12px 6px;flex:1}
-.cal iframe{flex:1;width:100%;border:0;border-radius:8px;margin-top:4px}
+.side .cal.cal-compact{flex:none;min-height:0}
+.cal-compact .cal-list{flex:none}
+.cal-summary{display:flex;align-items:center;gap:8px;min-height:30px;min-width:0;padding:4px 0 4px 8px;border-left:3px solid var(--line);font-size:15px;line-height:1.3;white-space:nowrap}
+.cal-summary.cal-note{display:block;border:0;padding-left:0;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.cal-when,.cal-count{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-event-title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.cal-count{margin-left:auto;font-size:13px}
+html[data-text="large"] .cal-summary{font-size:17px}
+
 :root[data-theme="dark"] .calframe{filter:invert(.9) hue-rotate(180deg) contrast(.9)}
 .link{margin-left:auto;font:600 15px var(--font);color:var(--soon);background:none;border:0;padding:10px 12px;margin:-10px -12px -10px auto;min-height:44px}
 
@@ -294,7 +388,7 @@ html[data-text="large"] .col h2{font-size:18px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{font:600 15px var(--font);color:var(--text);background:var(--panel);border:0;padding:8px 14px;min-height:40px}
 .seg button[aria-pressed="true"]{background:var(--plate);color:var(--plate-ink)}
-#calFull{flex:1;width:100%;border:0;border-radius:10px}
+#calFull{flex:1;min-height:0;width:100%;border:0;border-radius:10px}
 
 .set-body{flex:1;overflow:auto;-webkit-user-select:text;user-select:text;padding-bottom:20px}
 .set-body section{background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:10px}
@@ -428,6 +522,276 @@ body.night #dim{opacity:.65;pointer-events:auto}
 #btn-laundry.ready{background:var(--plate);color:var(--plate-ink)}
 #svLaundry{font-size:clamp(18px,3vh,28px);color:#F3C23C;margin-top:18px}
 
+
+/* Fixed sidebar and swipeable quick panels */
+.side{gap:8px;min-width:0;overflow:clip}
+.side .mtr{flex:0 1 auto;min-height:54px}
+.side .cal:not(.cal-compact){flex:1 1 70px;min-height:68px}
+.side .cal.cal-compact{flex:none}
+.quick-panels{flex:none;min-width:0;display:grid;gap:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);touch-action:pan-y}
+.quick-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.quick-tabs button{min-height:32px;min-width:0;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:2px 7px;background:none;color:var(--muted);font:600 13px var(--font);cursor:pointer}
+.quick-tabs button[aria-selected="true"]{background:var(--panel);border-color:var(--line);box-shadow:inset 0 -2px var(--soon);color:var(--text)}
+.quick-tabs button:focus-visible{outline:2px solid var(--soon);outline-offset:-2px}
+.quick-panel-stack{display:grid;min-width:0}
+.quick-panel-stack>[role="tabpanel"]{grid-area:1/1;background:transparent;min-width:0}
+.quick-panel-stack>[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.quick-panel-stack .markets{padding:6px 10px}
+.quick-panel-stack .markets>h2{margin:0 0 2px;gap:4px}
+.quick-panel-stack .market-headline{margin-top:2px;min-height:37px;padding-top:0}
+.quick-panel-stack .sports-fixtures{min-width:0;padding:7px 10px}
+.quick-panel-stack .sports-tile-row{min-height:29px;align-items:center}
+@media (orientation:landscape) and (max-height:740px){
+  .side .mtr{padding:6px 9px}
+  .side .mtr h2{margin-bottom:1px}
+  .side .mtr .stn{font-size:12px;margin-top:2px}
+  .side .mtr .tr{gap:5px;padding:0;line-height:1.12}
+  .side .mtr .t{font-size:17px;gap:4px;line-height:1.12}
+  .side .mtr .to{font-size:14px}
+  .side .mtr .bar{height:13px}
+  .side .cal{padding:6px 10px 5px}
+  .side .cal h2{margin-bottom:1px}
+  .side .cal .link{min-height:32px;margin:-5px -8px -5px auto;padding:5px 8px}
+  .side .cal .cal-list{margin-top:1px}
+  .side .cal.cal-compact:has(#btn-cal:not([hidden])) .cal-list{display:none}
+  .quick-tabs button{min-height:30px}
+  .quick-panel-stack .market-row{min-height:22px}
+  .quick-panel-stack .market-headline{min-height:34px}
+  html[data-text="large"] .side .mtr .stn{font-size:14px}
+  html[data-text="large"] .side .mtr .t{font-size:19px}
+  html[data-text="large"] .side .mtr .to{font-size:16px}
+}
+@media (orientation:portrait), (max-height:560px){
+  html,body{overflow:auto}
+  .wrap{height:auto;min-height:100%;grid-template-rows:auto auto auto auto}
+  .side{overflow:visible}
+}
+@media (orientation:portrait){
+  .main>.col{min-height:115px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .main{min-height:390px;grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+
+
+#mtr-rows{overflow:hidden;overflow:clip}
+#mtr-rows .mtr-preview-hidden{visibility:hidden}
+#mtrBox h2 .walk-key{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mtr-title-link{color:var(--soon);white-space:nowrap;font:600 12px var(--font)}
+.mtr-full-list.mtr{flex:0 1 auto;max-height:none;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:10px 14px}
+.mtr-full-list .stn{margin-top:12px}
+.mtr-full-list .stn:first-child{margin-top:0}
+.mtr-full-list .tr{min-height:30px}
+.mtr-full-help{font-size:13px;color:var(--muted);margin:0 0 9px}
+
+
+/* Dashboard surface and touch affordances */
+.wrap{--panel-border:color-mix(in srgb,var(--line) 80%,transparent)}
+html{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+.main .col{box-shadow:inset 0 0 0 1px var(--panel-border)}
+.bus h2{min-width:0;justify-content:space-between;font-weight:650}
+.bus-open{flex:none;color:var(--muted);font-size:21px;line-height:.8}
+.bus .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bus .row{border-color:var(--panel-border)}
+.bus .plate{letter-spacing:.025em;box-shadow:inset 0 -2px 0 #0002}
+.bus .plate.night{box-shadow:inset 0 0 0 2px #F3C23C}
+.bus .etas .n:not(.next){margin-right:6px}
+.bus:active .bus-open{color:var(--soon)}
+.bottom .btn{border-radius:12px;font-weight:650}
+.bottom .btn:active{box-shadow:inset 0 1px 4px #0002}
+#clockBox:focus-visible,#wxBox:focus-visible,#holiday:focus-visible,#calbox:focus-visible{outline:2px solid var(--soon);outline-offset:3px;border-radius:8px}
+#marketNews .ov-head,#marketNews .market-filters,#marketNews .market-news-status,#marketStories{
+  width:min(100%,1050px);align-self:center
+}
+#marketNews .ov-head{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#marketNews .market-filters{gap:7px}
+#marketNews .market-filters .btn{min-height:42px;border-radius:100px;padding:5px 14px}
+#marketStories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;padding:2px 3px 8px}
+#marketStories .market-story{position:relative;min-width:0;padding:10px 36px 10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#marketStories .market-story-link{font-size:16px;font-weight:650;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+#marketStories .market-story-link::after{content:"";position:absolute;inset:0;border-radius:12px}
+#marketStories .market-story-link:focus-visible::after{outline:2px solid var(--soon);outline-offset:1px}
+#marketStories .market-story:hover{border-color:var(--soon)}
+#marketStories .market-story p{margin:6px 0 0;font-size:12px}
+#marketStories .market-story-arrow{position:absolute;right:12px;top:10px;color:var(--soon);font-size:16px;pointer-events:none}
+#marketStories .market-story-more{grid-column:1/-1;padding:6px 10px}
+@media(max-width:650px){#marketStories{grid-template-columns:minmax(0,1fr)}}
+
+
+.quick-panel-stack #marketTitle{justify-content:space-between}
+.quick-panel-stack #marketTitle .market-basis{text-align:left}
+.quick-panel-stack .sports-tile-heading{font-size:13px;color:var(--soon);line-height:1.4;margin-bottom:5px}
+.quick-panel-stack .sports-tile-heading span{font-size:17px;line-height:1}
+.quick-panel-stack .sports-tile-row{font-size:13px}
+.quick-panel-stack .sports-tile-row b{min-width:74px}
+@media(orientation:landscape) and (max-height:740px){
+  .sports-dialog.overlay{padding:clamp(12px,2vw,25px)}
+  .sports-dialog .ov-head{margin-bottom:10px;padding-bottom:8px}
+  .sports-board{gap:10px 18px}
+  .sports-game-list{gap:6px}
+  .sports-match{padding:7px 10px 6px;gap:4px 8px}
+}
+
+/* Tablet: glanceable hierarchy and touch targets */
+@media (orientation:landscape) and (min-width:850px) and (min-height:561px) {
+  .wrap .main { grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.93fr); }
+  .main .bus h2 { font-size:clamp(18px,1.65vw,22px); letter-spacing:-.015em; }
+  .main .bus .where { margin-top:0; line-height:1.2; }
+  .main .bus .bus-open { color:var(--soon); }
+  .main .bus .etas .n.next { font-weight:700; }
+  .main .bus .etas .n:not(.next) { font-size:.73em; }
+  .main .bus .etas .u { color:var(--muted); }
+  .main .side .mtr h2,.main .side .cal h2 { font-size:clamp(17px,1.5vw,20px); }
+  .side .mtr .stn { font-weight:650; }
+  .side .mtr .t { font-weight:700; }
+  .side .mtr .t .rest { font-size:.85em; font-weight:600; }
+  .side .mtr .t .walk { background:color-mix(in srgb,var(--soon) 12%,transparent); }
+  .side .mtr .walk-key { color:var(--muted); }
+  .mtr-title-link,.side .cal .link { font-size:14px; font-weight:700; }
+  .quick-tabs { padding:3px; }
+  .quick-tabs button { min-height:44px; font-size:15px; font-weight:700; color:var(--text); }
+  .quick-tabs button[aria-selected="true"] {
+    background:color-mix(in srgb,var(--soon) 16%,var(--panel));
+    border-color:color-mix(in srgb,var(--soon) 48%,var(--line));
+  }
+  .quick-panel-stack .market-row { min-height:25px; font-size:15px; }
+  .quick-panel-stack .market-price { font-size:17px; font-weight:700; }
+  .quick-panel-stack .market-move { font-size:18px; font-weight:700; }
+  .quick-panel-stack .market-row .market-label b { font-weight:700; }
+  .quick-panel-stack .market-quote { grid-template-columns:9ch 6ch; }
+  .quick-panel-stack .market-label small { font-size:12px; }
+  .quick-panel-stack .market-chart-link { font-size:14px; padding:4px 1px 4px 5px; }
+  .quick-panel-stack .market-headline { min-height:44px; font-size:14px; }
+  .quick-panel-stack .market-headline .chevron { font-size:13px; font-weight:700; white-space:nowrap; }
+  #marketHeadlineMeta { font-size:12px; }
+  .quick-panel-stack .sports-tile-heading { font-size:15px; min-height:27px; }
+  .quick-panel-stack .sports-tile-row { font-size:15px; }
+  .quick-panel-stack .sports-tile-row span { color:var(--text); }
+  .quick-panel-stack .sports-tile-row b { color:var(--muted); min-width:88px; }
+  .quick-panel-stack [role="tabpanel"] { outline:none; box-shadow:none; }
+  .side .cal .link { min-height:40px; }
+  .bottom .btn { min-height:48px; font-size:16px; }
+}
+html[data-theme="dark"] .market-move.down { color:#ff8d87; }
+.warn.red { background:#cc3730; }
+@media (orientation:landscape) and (max-height:740px) and (min-height:561px) and (min-width:850px) {
+  .wrap { padding-block:8px; gap:6px; }
+  .main .bus { padding-top:8px; }
+  .side .mtr .to { font-size:15px; }
+  .side .mtr .t { font-size:19px; }
+  .side .mtr .t .rest { font-size:.81em; }
+  .quick-panel-stack .market-basis { font-size:12px; }
+  .quick-panel-stack #marketTitle { margin-bottom:0; }
+  .quick-panel-stack .market-headline { margin-top:0; }
+  .quick-panel-stack .markets { padding-block:4px; }
+}
+@media (orientation:landscape) and (max-height:740px) and (min-height:561px) and (min-width:850px) {
+  .bus .rows { container:bus-rows / size; }
+  @container bus-rows (max-height:150px) {
+    .bus .row { padding-block:1px; }
+    .bus .row .etas { font-size:clamp(22px,4.25vh,29px); }
+    .bus .row .dest { margin-top:0; font-size:13px; line-height:1.1; }
+    html[data-text="large"] .bus .row .dest { font-size:14px; }
+  }
+  @container bus-rows (max-height:125px) {
+    .bus .rows.dense .row .etas { font-size:21px; }
+    .bus .rows.dense .row .dest { font-size:12px; }
+  }
+}
+.market-actions{display:flex;gap:6px;min-width:0}.market-actions .market-headline{min-width:0}.market-actions .market-chart-link{flex:none}
+
+@media (orientation:landscape) and (min-width:850px) and (min-height:561px){
+  .market-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;min-height:44px;border-top:1px solid var(--line)}
+  .quick-panel-stack .market-actions .market-headline{min-width:0;min-height:44px;border-top:0;margin:0;padding:2px 7px 2px 0}
+  .quick-panel-stack .market-actions .market-chart-link{min-height:44px;border-left:1px solid var(--line);padding:0 6px 0 8px;white-space:nowrap}
+  .quick-panel-stack .market-actions .market-chart-link:hover{background:var(--field)}
+}
+
+.bus .etas{display:flex;align-items:baseline;gap:clamp(6px,1vw,12px)}
+.main .bus .etas .n,.main .bus .etas .n:not(.next){margin-right:0}
+.sports-team{display:flex;align-items:center;gap:7px}
+.sports-team.away{flex-direction:row-reverse}
+.sports-team-name{min-width:0}
+.sports-crest{flex:none;width:32px;height:32px;object-fit:contain;padding:3px;border-radius:8px;background:#f1f4f8}
+@media (max-width:480px){
+  .sports-team,.sports-team.away{flex-direction:column}
+  .sports-team{align-items:flex-start}
+  .sports-team.away{align-items:flex-end}
+  .sports-crest{width:25px;height:25px;padding:2px;border-radius:6px}
+}
+.sports-match-date{display:block;color:var(--text);font-size:13px;font-weight:700;line-height:1.2;margin-bottom:3px}
+.quick-panel-stack .sports-tile-heading{justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px}
+.quick-panel-stack .sports-tile-heading strong{color:var(--text);font-size:15px}
+.quick-panel-stack .sports-tile-heading span{font-size:12px;white-space:nowrap}
+.sports-next{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:7px;min-height:77px;padding:9px 0 3px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+.sports-next .sports-team,.sports-next .sports-team.away{flex-direction:column;align-items:center;gap:5px;color:var(--text);text-align:center}
+.sports-next .sports-team-name{font-size:14px;line-height:1.15}
+.sports-next .sports-kick{align-self:center}
+.sports-next .sports-kick strong{font-size:32px}
+.sports-next .sports-kick small{font-size:11px;white-space:normal}
+.sports-next .sports-crest{width:36px;height:36px}
+.sports-next:not(:has(.sports-team)){display:block;text-align:left}
+@media (max-width:480px){
+  .sports-match-date{font-size:12px}
+  .sports-next .sports-kick strong{font-size:27px}
+}
+
+/* Expanded sports hub */
+.sports-shell [hidden],#hubHomeCups[hidden]{display:none}
+.sports-hub-tabs,.hub-controls,.hub-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sports-hub-tabs{margin:0 0 10px}
+.sports-hub-tabs .btn,.hub-controls .btn,.hub-pagination .btn{
+  min-height:44px;padding:5px 12px;font-size:14px;white-space:nowrap
+}
+.sports-hub-tabs [aria-pressed="true"],.hub-controls [aria-pressed="true"]{
+  color:var(--text);border-color:var(--soon);background:color-mix(in srgb,var(--soon) 15%,var(--panel))
+}
+.hub-panel{min-height:0;display:flex;flex:1;flex-direction:column;gap:6px}
+.hub-controls:empty,.hub-status:empty,.hub-pagination:empty{display:none}
+.hub-controls select{width:auto;min-height:44px;padding:5px 9px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);font:600 14px var(--font)}
+.hub-status{font-size:13px;color:var(--muted);min-height:16px}
+.hub-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hub-body.hub-swipe{touch-action:pan-y}
+.hub-pagination{justify-content:space-between;padding-top:2px}
+.hub-pagination span{font-size:13px;color:var(--muted)}
+.hub-pagination button:disabled{opacity:.5;cursor:default}
+.hub-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;background:var(--panel)}
+.hub-table th,.hub-table td{height:var(--hub-row-height, 36px);padding:3px 8px;border-bottom:1px solid var(--line)}
+.hub-table thead th{position:sticky;top:0;background:var(--field);color:var(--muted);z-index:1;font-size:12px}
+.hub-table th{text-align:left}
+.hub-table .hub-stat{text-align:right;width:65px}
+.hub-table .hub-rank{width:44px;text-align:center}
+.hub-table .hub-points{font-weight:700}
+.hub-table td,.hub-table tbody th{font-size:15px}
+.hub-table .hub-club{display:flex;align-items:center;gap:7px;min-width:0}
+.hub-table .hub-club .sports-crest{width:23px;height:23px;padding:2px;border-radius:5px}
+.hub-table .hub-club span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hub-table .hub-united{background:color-mix(in srgb,var(--soon) 13%,var(--panel))}
+.hub-table .hub-auto .hub-rank{box-shadow:inset 3px 0 var(--soon)}
+.hub-table .hub-playoff .hub-rank{box-shadow:inset 3px 0 var(--amber)}
+.hub-series-grid,.hub-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px}
+.hub-team-card,.hub-series-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.hub-team-card h3,.hub-series-card h3{font-size:16px;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.hub-team-card h3 .sports-crest{width:26px;height:26px}
+.hub-series-card.hub-followed{border-color:var(--soon)}
+.hub-series-card .hub-series-meta{font-size:13px;color:var(--muted);margin:3px 0}
+.hub-series-card .hub-series-meta a,.hub-status a{color:var(--soon)}
+.hub-series-card .sports-match{margin-top:6px}
+.hub-team-card .sports-match+.sports-match{margin-top:6px}
+.hub-empty{font-size:15px;color:var(--muted);padding:8px}
+#hubHomeCups{margin-top:6px;display:flex;gap:6px}
+#hubHomeCups .btn{min-height:40px;padding:4px 8px;flex:1;font-size:13px}
+@media (max-width:660px){
+  .hub-series-grid,.hub-team-grid{grid-template-columns:minmax(0,1fr)}
+  .hub-table .hub-rank{width:30px}.hub-table .hub-stat{width:46px}
+  .hub-table th,.hub-table td{padding-inline:5px}
+}
+@media (orientation:landscape) and (max-height:650px){
+  .hub-table{--hub-row-height:32px}
+  .sports-hub-tabs{margin-bottom:6px}.hub-panel{gap:4px}
+}
+
 </style>
 </head>
 <body>
@@ -455,10 +819,39 @@ body.night #dim{opacity:.65;pointer-events:auto}
   <main class="main" id="main">
     <div class="side">
       <section class="col mtr">
-        <h2>MTR <span class="walk-key" id="mtrWalkKey"></span></h2>
+        <h2>MTR <span class="walk-key" id="mtrWalkKey"></span><span class="mtr-title-link" aria-hidden="true">All trains ›</span></h2>
         <div id="mtr-rows"><div class="msg">Loading trains…</div></div>
       </section>
-      <section class="col cal" id="calbox" tabindex="0" role="button" aria-label="Today's calendar. Tap an event for details, anywhere else for the next three weeks. Tap and hold to customise.">
+      <div class="quick-panels" id="quickPanels">
+        <div class="quick-tabs" role="tablist" aria-label="Dashboard panels">
+          <button type="button" role="tab" aria-selected="true" id="quickMarketsTab" aria-controls="quickMarketsPanel">Markets</button>
+          <button type="button" role="tab" aria-selected="false" id="quickFixturesTab" aria-controls="quickFixturesPanel" tabindex="-1">Fixtures &amp; results</button>
+        </div>
+        <div class="quick-panel-stack">
+          <section class="col markets" role="tabpanel" id="quickMarketsPanel" aria-labelledby="quickMarketsTab" aria-hidden="false">
+            <h2 id="marketTitle"><span class="market-basis">Vs prior close · BTC 24h</span></h2>
+            <button class="market-row" type="button" data-market-chart="SPX" aria-haspopup="dialog"><span class="market-label"><b title="S&amp;P 500 Index">S&amp;P 500</b><small data-market-session="SPX"></small></span><span class="market-quote"><span class="market-price" data-market-price="SPX">—</span><span class="market-move" data-market-equity="SPX">—</span></span></button>
+            <button class="market-row" type="button" data-market-chart="XLK" aria-haspopup="dialog"><span class="market-label"><b title="State Street Technology Select Sector SPDR ETF">US tech</b><span class="market-symbol">XLK</span><small data-market-session="XLK"></small></span><span class="market-quote"><span class="market-price" data-market-price="XLK">—</span><span class="market-move" data-market-equity="XLK">—</span></span></button>
+            <button class="market-row" type="button" data-market-chart="BTC" aria-haspopup="dialog"><span class="market-label"><b>Bitcoin</b><small id="marketBtcStatus"></small></span><span class="market-quote"><span class="market-price" id="marketBtcPrice">—</span><span id="marketBtc" class="market-move" aria-label="Bitcoin 24-hour change loading">—</span></span></button>
+            <button class="market-row" type="button" data-market-chart="HSI" aria-haspopup="dialog"><span class="market-label"><b>Hang Seng</b><small data-market-session="HSI"></small></span><span class="market-quote"><span class="market-price" data-market-price="HSI">—</span><span class="market-move" data-market-equity="HSI">—</span></span></button>
+            <div class="market-actions">
+          <button class="market-headline" id="marketHeadline" type="button" aria-haspopup="dialog" aria-controls="marketNews">
+              <span><small id="marketHeadlineMeta">Market news</small><span id="marketHeadlineText" class="story">Loading headlines…</span></span>
+              <span class="chevron" aria-hidden="true">News ›</span>
+            </button>
+          <button class="market-chart-link" data-market-chart="" type="button" aria-haspopup="dialog">Charts ›</button>
+        </div>
+          </section>
+          <section class="col sports-fixtures" role="tabpanel" id="quickFixturesPanel" aria-labelledby="quickFixturesTab" aria-hidden="true" inert>
+            <button class="sports-tile" id="sportsTile" type="button" aria-haspopup="dialog" aria-controls="sportsFixtures">
+              <span class="sports-tile-heading" id="sportsTitle"><strong>United’s next match</strong><span>Full schedule ›</span></span>
+              <span class="sports-next" id="sportsTileUnited">Loading fixture…</span>
+            </button>
+            <div id="hubHomeCups" hidden></div>
+          </section>
+        </div>
+      </div>
+      <section class="col cal" id="calbox" tabindex="0" role="button" aria-label="Calendar. Tap to open the agenda or tap an event for details. Tap and hold to customise.">
         <h2>Today <span class="cal-date" id="calDate"></span><button class="link" id="btn-cal">Expand</button></h2>
         <div class="cal-list" id="calList"></div>
       </section>
@@ -571,7 +964,68 @@ body.night #dim{opacity:.65;pointer-events:auto}
   </div>
 </div>
 
+
+<div class="overlay" id="marketChart" role="dialog" aria-modal="true" aria-labelledby="marketChartTitle">
+  <div class="ov-head"><h2 id="marketChartTitle">Market chart</h2><button class="btn" id="marketChartClose" type="button">Close</button></div>
+  <div class="market-chart-panel">
+    <div class="market-chart-toolbar" id="marketChartAssets" role="group" aria-label="Market"></div>
+    <div class="market-chart-toolbar" id="marketChartRanges" role="group" aria-label="Time range"></div>
+    <p class="market-chart-note" id="marketChartStatus" role="status"></p>
+    <button class="btn" id="marketChartRetry" type="button" hidden>Retry</button>
+    <div class="market-chart-readout" id="marketChartReadout" hidden>
+      <strong id="marketChartValue"></strong>
+      <span class="market-move" id="marketChartChange"></span>
+      <span class="market-chart-note" id="marketChartPoint"></span>
+    </div>
+    <div class="market-chart-plot" id="marketChartPlot" hidden>
+      <canvas id="marketChartCanvas" class="market-chart-canvas" tabindex="0" aria-label="Price history. Use the left and right arrow keys to inspect points."></canvas>
+    </div>
+    <p class="market-chart-note" id="marketChartSource">Yahoo Finance · Historical prices may be delayed · Times shown in Hong Kong time</p>
+  </div>
+</div>
+
+
+<div class="overlay sports-dialog" id="sportsFixtures" role="dialog" aria-modal="true" aria-labelledby="sportsFixturesTitle">
+  <div class="sports-shell">
+    <div class="ov-head"><h2 id="sportsFixturesTitle">Fixtures &amp; results</h2><button class="btn" id="sportsClose" type="button">Close</button></div>
+
+    <nav class="sports-hub-tabs" id="sportsHubTabs" aria-label="Sports views"></nav>
+    <div class="hub-panel" id="sportsHubPanel" hidden>
+      <div class="hub-controls" id="hubLeagueControls" role="group" aria-label="League"></div>
+      <div class="hub-controls" id="hubModeControls" role="group" aria-label="View"></div>
+      <div class="hub-controls" id="hubSectionControls" role="group" aria-label="Group or round"></div>
+      <p class="hub-status" id="hubStatus" role="status"></p>
+      <div class="hub-body" id="hubBody"></div>
+      <div class="hub-pagination" id="hubPagination" aria-label="Pages"></div>
+    </div>
+    <div class="sports-board" id="sportsFixturesBoard">
+      <p class="sports-status" id="sportsStatus" role="status"></p>
+      <section aria-labelledby="sportsUnitedTitle"><h3 id="sportsUnitedTitle">Manchester United</h3><div class="sports-game-list" id="sportsUnitedGames"></div></section>
+      <section aria-labelledby="sportsMarqueeTitle"><h3 id="sportsMarqueeTitle">Big games <span>Next 7 days</span></h3><div class="sports-game-list" id="sportsMarqueeGames"></div></section>
+    </div>
+  </div>
+</div>
+
+<!-- Markets news -->
+<div class="overlay" id="marketNews" role="dialog" aria-modal="true" aria-labelledby="marketNewsTitle">
+  <div class="ov-head"><h2 id="marketNewsTitle">News</h2><button class="btn" id="marketNewsClose">Close</button></div>
+  <div class="market-filters" id="marketFilters" role="group" aria-label="News category"></div>
+  <p class="market-news-status" id="marketNewsStatus" role="status"></p>
+  <div class="market-stories" id="marketStories"></div>
+</div>
+
 <!-- Edit MTR stations -->
+
+<div class="overlay view" id="mtrDetails" role="dialog" aria-modal="true" aria-labelledby="mtrDetailsTitle">
+  <div class="ov-head">
+    <h2 id="mtrDetailsTitle">All trains</h2>
+    <button class="btn" id="mtrDetailsEdit" type="button">Stations</button>
+    <button class="btn" id="mtrDetailsClose" type="button">Close</button>
+  </div>
+  <p class="mtr-full-help" id="mtrDetailsHelp">Outlined times leave at least 10 minutes to walk.</p>
+  <div class="mtr mtr-full-list" id="mtrFullRows"></div>
+</div>
+
 <div class="overlay" id="mtrOverlay" role="dialog" aria-label="Edit MTR stations">
   <div class="ov-head">
     <h2>MTR stations</h2>
@@ -680,8 +1134,8 @@ body.night #dim{opacity:.65;pointer-events:auto}
 </div>
 
 <script>
-const APP_VERSION = "1.4";
-const VERSIONS = [{v:"1.4",d:"16 Oct",t:"Laundry timer with a saved countdown, adjustable duration, chime choices and volume, and a persistent ready reminder."},{"v": "1.3","d": "27 Sept","t": "A quick tour of the dashboard, a How to use guide with a colour key, and a Large text option."},{"v": "1.2","d": "27 Sept","t": "A second clock for Melbourne, with daylight saving handled automatically. Views close when you tap outside them or after two minutes idle, buses under two minutes away and events starting within 15 minutes turn amber, icons and tap feedback on the footer buttons, and warmer colours after midnight."},{"v": "1.1","d": "27 Sept","t": "Your own calendar panel: today's events in the dashboard's style, read through your relay, with countdowns, tap-in details, a three-week list behind Expand, and options by tapping and holding the panel."},{"v": "1.0","d": "27 Sept","t": "Bus, MTR and aircon updates pause while the clock screen shows, and refresh as soon as you walk past or tap. Settings backup and restore, a quiet refresh every night at 4am, and this About section with a status check and version history."},{"v": "0.20","d": "27 Sept","t": "Stale-data and connection warnings, timetable estimates shown lighter, tap for bus details and tap and hold to edit, the More menu, clearer Settings, bigger text, and a fix for Settings wiping your MTR stations."},{"v": "0.19","d": "27 Sept","t": "Automatic switch to overnight N routes after the last bus."},{"v": "0.18","d": "27 Sept","t": "Night light fixes: only when idle, a pause after taps, its own hours, and one tap to wake."},{"v": "0.17","d": "27 Sept","t": "Today and Tomorrow in matching detail, tap-in days, and sunrise and sunset for each day."},{"v": "0.16","d": "26 Sept","t": "One-tap aircon buttons through Tuya, with an All off button."},{"v": "0.15","d": "26 Sept","t": "Tap a warning for the Observatory's full statement."},{"v": "0.14","d": "26 Sept","t": "Searchable lists for routes, stops and stations."},{"v": "0.13","d": "26 Sept","t": "Black clock screensaver after 10 minutes, and a motion-triggered night light."},{"v": "0.12","d": "26 Sept","t": "Edit a bus panel by tapping it, and edit MTR stations on any line."},{"v": "0.11","d": "26 Sept","t": "Moved to GitHub Pages for the new tablet, with your email removed from the public page, and more reliable Aircon and Doorbell buttons."},{"v": "0.10","d": "24 Sept","t": "Next public holiday on the dashboard, and a tap-in list of holidays with long-weekend tags."},{"v": "0.9","d": "24 Sept","t": "Weather detail page, redesigned with big icons for reading across the room. Live tram times were tried and removed, since Hong Kong Tramways doesn't make them available."},{"v": "0.8","d": "24 Sept","t": "Auto theme by default, calendar opens in List view, clock-tap fix, and a sunrise timing fix."},{"v": "0.7","d": "24 Sept","t": "KMB routes added, with both companies' buses shown on jointly run routes."},{"v": "0.6","d": "24 Sept","t": "Sunrise and sunset theme with tap-the-clock override, and route, direction and stop dropdowns using Citybus data."},{"v": "0.5","d": "24 Sept","t": "Settings page for bus routes, themes and weather location, plus a full-screen calendar."},{"v": "0.4","d": "24 Sept","t": "MTR times for Wan Chai and Exhibition Centre, the UV index, and heat and cold warnings."},{"v": "0.3","d": "24 Sept","t": "To Kwun Tong panel (601, 619), then a 2x2 bus grid with a new Airport and West panel (A11, 111, 101)."},{"v": "0.2","d": "24 Sept","t": "Refresh button, weather labelled as Wan Chai with local rainfall, and layout fixes so the panels fill the screen."},{"v": "0.1","d": "24 Sept","t": "First dashboard: clock, Observatory weather and warnings, live Citybus times from Hennessy Road Govt Primary School and Burrows Street, Google Calendar, Aircon and Doorbell app buttons, and night dimming."}];
+const APP_VERSION = "1.5";
+const VERSIONS = [{"v":"1.5","d":"29 Dec 2026","t":"Scroll-free tablet layout with swipeable Markets and Fixtures panels, a compact calendar, three bus arrivals, and an All trains view. Added market prices and charts, market and sports headlines, United fixtures with club crests, five domestic league tables, Champions League standings and knockouts, automatic Euros and World Cup views, and NBA team schedules and playoffs."},{v:"1.4",d:"16 Oct",t:"Laundry timer with a saved countdown, adjustable duration, chime choices and volume, and a persistent ready reminder."},{"v": "1.3","d": "27 Sept","t": "A quick tour of the dashboard, a How to use guide with a colour key, and a Large text option."},{"v": "1.2","d": "27 Sept","t": "A second clock for Melbourne, with daylight saving handled automatically. Views close when you tap outside them or after two minutes idle, buses under two minutes away and events starting within 15 minutes turn amber, icons and tap feedback on the footer buttons, and warmer colours after midnight."},{"v": "1.1","d": "27 Sept","t": "Your own calendar panel: today's events in the dashboard's style, read through your relay, with countdowns, tap-in details, a three-week list behind Expand, and options by tapping and holding the panel."},{"v": "1.0","d": "27 Sept","t": "Bus, MTR and aircon updates pause while the clock screen shows, and refresh as soon as you walk past or tap. Settings backup and restore, a quiet refresh every night at 4am, and this About section with a status check and version history."},{"v": "0.20","d": "27 Sept","t": "Stale-data and connection warnings, timetable estimates shown lighter, tap for bus details and tap and hold to edit, the More menu, clearer Settings, bigger text, and a fix for Settings wiping your MTR stations."},{"v": "0.19","d": "27 Sept","t": "Automatic switch to overnight N routes after the last bus."},{"v": "0.18","d": "27 Sept","t": "Night light fixes: only when idle, a pause after taps, its own hours, and one tap to wake."},{"v": "0.17","d": "27 Sept","t": "Today and Tomorrow in matching detail, tap-in days, and sunrise and sunset for each day."},{"v": "0.16","d": "26 Sept","t": "One-tap aircon buttons through Tuya, with an All off button."},{"v": "0.15","d": "26 Sept","t": "Tap a warning for the Observatory's full statement."},{"v": "0.14","d": "26 Sept","t": "Searchable lists for routes, stops and stations."},{"v": "0.13","d": "26 Sept","t": "Black clock screensaver after 10 minutes, and a motion-triggered night light."},{"v": "0.12","d": "26 Sept","t": "Edit a bus panel by tapping it, and edit MTR stations on any line."},{"v": "0.11","d": "26 Sept","t": "Moved to GitHub Pages for the new tablet, with your email removed from the public page, and more reliable Aircon and Doorbell buttons."},{"v": "0.10","d": "24 Sept","t": "Next public holiday on the dashboard, and a tap-in list of holidays with long-weekend tags."},{"v": "0.9","d": "24 Sept","t": "Weather detail page, redesigned with big icons for reading across the room. Live tram times were tried and removed, since Hong Kong Tramways doesn't make them available."},{"v": "0.8","d": "24 Sept","t": "Auto theme by default, calendar opens in List view, clock-tap fix, and a sunrise timing fix."},{"v": "0.7","d": "24 Sept","t": "KMB routes added, with both companies' buses shown on jointly run routes."},{"v": "0.6","d": "24 Sept","t": "Sunrise and sunset theme with tap-the-clock override, and route, direction and stop dropdowns using Citybus data."},{"v": "0.5","d": "24 Sept","t": "Settings page for bus routes, themes and weather location, plus a full-screen calendar."},{"v": "0.4","d": "24 Sept","t": "MTR times for Wan Chai and Exhibition Centre, the UV index, and heat and cold warnings."},{"v": "0.3","d": "24 Sept","t": "To Kwun Tong panel (601, 619), then a 2x2 bus grid with a new Airport and West panel (A11, 111, 101)."},{"v": "0.2","d": "24 Sept","t": "Refresh button, weather labelled as Wan Chai with local rainfall, and layout fixes so the panels fill the screen."},{"v": "0.1","d": "24 Sept","t": "First dashboard: clock, Observatory weather and warnings, live Citybus times from Hennessy Road Govt Primary School and Burrows Street, Google Calendar, Aircon and Doorbell app buttons, and night dimming."}];
 /* ======== DEFAULTS (Settings on screen override these) ======== */
 const DEFAULTS = {
   calendarId: "",
@@ -1284,7 +1738,7 @@ function buildPanels(){
     sec.tabIndex = 0; sec.setAttribute("role", "button");
     sec.setAttribute("aria-label", `${p.title || "Bus"} panel. Tap for details, tap and hold to edit.`);
     pressable(sec, () => openBusDetail(i), () => openPanelEditor(i));
-    sec.innerHTML = `<h2>${esc(p.title || "Buses")}</h2>` +
+    sec.innerHTML = `<h2>${esc(p.title || "Buses")}<span class="bus-open" aria-hidden="true">›</span></h2>` +
       (stops.length === 1 ? `<div class="where">${esc(stopLabel(routes[0]))}</div>` : "") +
       `<div class="rows"><div class="msg">${routes.length ? "Finding bus stops…" : "Add routes to this panel in Settings."}</div></div>`;
     main.insertBefore(sec, side);
@@ -1388,11 +1842,11 @@ async function loadBuses(){
         const now = Date.now();
         const all = etas.filter(e => e.eta).map(e => ({ m: Math.max(0, Math.round((new Date(e.eta) - now)/60000)), dest: tidy(e.dest_en), sched: isSched(e) }))
           .sort((a,b) => a.m - b.m || a.sched - b.sched).filter((e,k,a) => k === 0 || e.m !== a[k-1].m);
-        const list = all.slice(0,2);
+        const list = all.slice(0,3);
         const note = etas.find(e => !e.eta)?.rmk_en;
         const nightStop = night && norm(stopLabel(night)) !== norm(stopLabel(r)) ? stopLabel(night) : "";
         const from = nightStop ? esc(nightStop) + " to " : mixed ? esc(stopLabel(r)) + " to " : "to ";
-        data.push({ plate: (night ? night.route : r.route).toUpperCase(), night: !!night, stop: nightStop || stopLabel(r), found, all: all.slice(0,3), note });
+        data.push({ plate: (night ? night.route : r.route).toUpperCase(), night: !!night, stop: nightStop || stopLabel(r), found, all: list, note });
         rows.push(`<div class="row"><div class="plate ${night ? "night" : ""}">${esc((night ? night.route : r.route).toUpperCase())}</div><div>` +
           (!found ? `<div class="msg">Stop not found. Tap and hold to pick it again.</div>` :
            !list.length ? `<div class="msg">${esc(note || "No buses scheduled right now")}</div>` :
@@ -1705,6 +2159,1576 @@ async function loadMTR(){
   $("mtr-rows").innerHTML = out.join("");
 }
 
+
+/* ---- Markets ---- */
+
+const marketCategories = [
+  { name: "All", query: "US stock markets OR technology stocks OR Bitcoin OR Hang Seng" },
+  { name: "US markets", query: '("Wall Street" OR "S&P 500" OR "US stocks") -bitcoin -crypto', feed: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US", source: "Yahoo Finance" },
+  { name: "Tech", query: '("tech stocks" OR "Nasdaq" OR "chip stocks") -bitcoin -crypto', feed: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=XLK&region=US&lang=en-US", source: "Yahoo Finance" },
+  { name: "Crypto", query: '(Bitcoin OR cryptocurrency OR "crypto market")', feed: "https://www.coindesk.com/arc/outboundfeeds/rss/", source: "CoinDesk" },
+  { name: "Hong Kong", query: '("Hang Seng" OR "Hong Kong stocks") -bitcoin -crypto', feed: "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EHSI&region=HK&lang=en-HK", source: "Yahoo Finance HK" },
+  { name: "Sports", query: 'Manchester United OR NBA', editions: [
+    { feed: "https://www.skysports.com/rss/11667", source: "Sky Sports" },
+    { feed: "https://www.espn.com/espn/rss/nba/news", source: "ESPN" }
+  ] }
+];
+const marketNewsTopics = marketCategories.slice(1);
+const allMarketTopics = marketNewsTopics.filter(topic => topic.name !== "Sports");
+const marketNewsRefreshMs = 15 * 60000;
+const marketBtcRefreshMs = 5 * 60000;
+const marketEquityRefreshMs = 5 * 60000;
+const savedMarketNews = store.get("marketNewsCache");
+let marketNewsCache = savedMarketNews?.feeds ? savedMarketNews : {
+  checked: 0,
+  feeds: Object.fromEntries(marketNewsTopics.map(({name}) => [name, {
+    checked: savedMarketNews?.checked || 0,
+    stories: (savedMarketNews?.stories || []).filter(story => story.category === name)
+  }]))
+};
+let marketBtcCache = store.get("marketBtcCache") || null;
+let marketNewsPending, marketBtcPending;
+let marketFilter = "All";
+const failedMarketNews = new Set();
+let marketBtcFailed = false;
+
+function marketLink(value){
+  try {
+    const url = new URL(value);
+    return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+function marketNewsKey(title){
+  return title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function mixMarketNewsGroups(groups){
+  const mixed = [], seen = new Set();
+  const count = Math.max(...groups.map(group => group.length));
+  for (let i = 0; i < count; i++){
+    for (const group of groups){
+      const story = group[i];
+      if (!story) continue;
+      const key = marketNewsKey(story.title);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      mixed.push(story);
+    }
+  }
+  return mixed;
+}
+function marketFeedSaved(name){
+  return failedMarketNews.has(name) || Date.now() - (marketNewsCache.feeds[name]?.checked || 0) >= 2 * marketNewsRefreshMs;
+}
+const marketDate = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+});
+function renderMarketNews(){
+
+  const stories = mixMarketNewsGroups(allMarketTopics.map(({name}) => marketNewsCache.feeds[name]?.stories || []));
+  const top = stories.find(story => !marketFeedSaved(story.category)) || stories[0];
+  const saved = top && marketFeedSaved(top.category);
+  const headlineTime = top?.seen ? " · " + marketDate.format(top.seen) : "";
+  $("marketHeadlineMeta").textContent = top ? (saved ? "Saved headline" : top.source + headlineTime) : "Market news";
+  $("marketHeadlineText").textContent = top?.title || (marketNewsCache.checked ? "Browse market news" : "Loading headlines…");
+  const list = $("marketStories");
+  list.replaceChildren();
+  const visible = marketFilter === "All" ? stories : (marketNewsCache.feeds[marketFilter]?.stories || []);
+  const failedCount = allMarketTopics.filter(topic => failedMarketNews.has(topic.name)).length;
+  const unavailable = marketFilter === "All" ? failedCount === allMarketTopics.length : failedMarketNews.has(marketFilter);
+  const timeLabel = "Times shown in Hong Kong time";
+  $("marketNewsStatus").textContent = unavailable
+    ? (visible.length ? "Feed unavailable · showing saved headlines" : "Headline feed unavailable")
+    : !marketNewsCache.checked ? "Loading headlines…"
+    : marketFilter === "All" && failedCount ? "Some topics couldn’t refresh · " + timeLabel
+    : visible.length ? timeLabel : "No recent headlines in this category.";
+  for (const story of visible.slice(0, 18)){
+    const href = marketLink(story.href);
+    if (!href) continue;
+    const article = document.createElement("article");
+    article.className = "market-story";
+    const link = document.createElement("a");
+    link.className = "market-story-link";
+    link.setAttribute("aria-label", story.title);
+    link.textContent = story.title;
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const info = document.createElement("p");
+    info.textContent = [story.category, story.source, story.seen ? (story.published ? "" : "Seen ") + marketDate.format(story.seen) : ""].filter(Boolean).join(" · ");
+    const arrow = document.createElement("span");
+    arrow.className = "market-story-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    article.append(link, info, arrow);
+    list.append(article);
+  }
+  const category = marketCategories.find(item => item.name === marketFilter) || marketCategories[0];
+  const search = document.createElement("a");
+  search.href = "https://news.google.com/search?" + new URLSearchParams({ q: category.query, hl: "en-HK", gl: "HK", ceid: "HK:en" });
+  search.target = "_blank";
+  search.rel = "noopener noreferrer";
+  search.textContent = "More on Google News";
+  const more = document.createElement("article");
+  more.className = "market-story-more";
+  more.append(search);
+  list.append(more);
+}
+
+
+async function readMarketNewsFeed(edition, category){
+  const response = await fetch("https://proxy.cors.dev/" + edition.feed, {
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error("Topic feed unavailable");
+  const document = new DOMParser().parseFromString(await response.text(), "application/xml");
+  const items = [...document.querySelectorAll("channel > item")];
+  if (!items.length || document.querySelector("parsererror")) throw new Error("Invalid topic feed");
+  const seen = new Set(), stories = [];
+  for (const item of items){
+    const href = marketLink(item.querySelector("link")?.textContent.trim());
+    const title = item.querySelector("title")?.textContent.trim() || "";
+    const key = marketNewsKey(title);
+    if (!href || !key || seen.has(key)) continue;
+    if (category !== "Crypto" && category !== "Sports" && /\b(bitcoin|btc|crypto(?:currency|currencies)?|ethereum)\b/i.test(title)) continue;
+    const at = Date.parse(item.querySelector("pubDate")?.textContent || "");
+    const source = item.querySelector("source")?.textContent.trim() || edition.source;
+    seen.add(key);
+    stories.push({ title, href, source, seen: Number.isFinite(at) ? at : null, published: Number.isFinite(at), category });
+  }
+  return stories.sort((a,b) => (b.seen || 0) - (a.seen || 0)).slice(0, 12);
+}
+
+async function loadMarketNewsTopic(topic){
+  if (!topic.editions) return readMarketNewsFeed(topic, topic.name);
+  const results = await Promise.allSettled(topic.editions.map(edition => readMarketNewsFeed(edition, topic.name)));
+  const groups = results.filter(result => result.status === "fulfilled").map(result => result.value);
+  if (!groups.length) throw new Error("Sports feeds unavailable");
+  return mixMarketNewsGroups(groups).slice(0, 12);
+}
+function refreshMarketNews(){
+  if (marketNewsPending) return marketNewsPending;
+  marketNewsPending = Promise.all(marketNewsTopics.map(async topic => {
+    try {
+      const stories = await loadMarketNewsTopic(topic);
+      marketNewsCache.feeds[topic.name] = { checked: Date.now(), stories };
+      failedMarketNews.delete(topic.name);
+    } catch {
+      failedMarketNews.add(topic.name);
+    }
+  })).finally(() => {
+    marketNewsCache.checked = Date.now();
+    store.set("marketNewsCache", marketNewsCache);
+    marketNewsPending = null;
+    renderMarketNews();
+  });
+  return marketNewsPending;
+}
+function renderMarketBtc(){
+  const move = $("marketBtc");
+  const value = marketBtcCache?.change;
+  const saved = marketBtcFailed || Date.now() - (marketBtcCache?.checked || 0) >= 2 * marketBtcRefreshMs;
+  move.classList.toggle("up", value > 0);
+  move.classList.toggle("down", value < 0);
+  if (!Number.isFinite(value)){
+    move.textContent = "—";
+    move.setAttribute("aria-label", "Bitcoin 24-hour change unavailable");
+    return;
+  }
+  const formatted = marketPercent(value);
+  move.textContent = formatted;
+  $("marketBtcStatus").textContent = saved ? "Saved" : "";
+  const stamp = marketDate.format(marketBtcCache.checked);
+  showMarketPrice($("marketBtcPrice"), marketBtcCache.price, "BTC", stamp);
+  move.title = "Coinbase BTC/USD · rolling 24h · checked " + stamp + " HKT";
+  move.setAttribute("aria-label", `Bitcoin 24-hour change ${formatted}${saved ? ", saved" : ""}, checked ${stamp} Hong Kong time`);
+}
+function refreshMarketBtc(){
+  if (marketBtcPending) return marketBtcPending;
+  marketBtcPending = (async () => {
+    try {
+      const response = await fetch("https://api.exchange.coinbase.com/products/BTC-USD/stats", { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error("Bitcoin quote unavailable");
+      const data = await response.json();
+      const start = Number(data.open), last = Number(data.last);
+      if (!Number.isFinite(start) || !Number.isFinite(last) || start <= 0 || last <= 0) throw new Error("Bitcoin quote missing");
+      marketBtcCache = { price: last, change: (last / start - 1) * 100, checked: Date.now() };
+      store.set("marketBtcCache", marketBtcCache);
+      marketBtcFailed = false;
+    } catch {
+      marketBtcFailed = true;
+    } finally {
+      marketBtcPending = null;
+      renderMarketBtc();
+    }
+  })();
+  return marketBtcPending;
+}
+for (const { name } of marketCategories){
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = name;
+  button.setAttribute("aria-pressed", String(name === marketFilter));
+  button.onclick = () => {
+    marketFilter = name;
+    for (const item of $("marketFilters").children) item.setAttribute("aria-pressed", String(item === button));
+    renderMarketNews();
+    $("marketStories").scrollTop = 0;
+  };
+  $("marketFilters").append(button);
+}
+$("marketHeadline").onclick = () => {
+  $("marketNews").classList.add("open");
+  $("marketNewsClose").focus();
+  if (Date.now() - (marketNewsCache?.checked || 0) >= marketNewsRefreshMs) refreshMarketNews();
+};
+$("marketNewsClose").onclick = () => {
+  $("marketNews").classList.remove("open");
+  $("marketHeadline").focus();
+};
+function marketDialogKeys(event, dialog, close){
+  if (event.key === "Escape"){
+    event.stopPropagation();
+    close();
+  }
+  if (event.key === "Tab"){
+    const controls = [...dialog.querySelectorAll("button:not([hidden]), a[href], canvas")].filter(control => control.getClientRects().length);
+    const edge = event.shiftKey ? controls[0] : controls.at(-1);
+    if (document.activeElement === edge){
+      event.preventDefault();
+      (event.shiftKey ? controls.at(-1) : controls[0]).focus();
+    }
+  }
+}
+$("marketNews").addEventListener("keydown", event => marketDialogKeys(event, $("marketNews"), () => $("marketNewsClose").click()));
+
+const marketEquitySymbols = { SPX: "^GSPC", XLK: "XLK", HSI: "^HSI" };
+const marketEquityCache = Object.fromEntries(Object.entries(store.get("marketEquityCache") || {}).filter(([ticker]) => Object.hasOwn(marketEquitySymbols, ticker)));
+const marketEquityFailed = new Set();
+let marketEquityPending;
+function renderMarketEquities(){
+  for (const [ticker, quote] of Object.entries(marketEquityCache)){
+    const move = document.querySelector('[data-market-equity="' + ticker + '"]');
+    const session = document.querySelector('[data-market-session="' + ticker + '"]');
+    if (!move || !Number.isFinite(quote.change) || !Number.isFinite(quote.asOf)) continue;
+    const now = Date.now();
+    const stale = marketEquityFailed.has(ticker) || now - quote.checked >= 2 * marketEquityRefreshMs;
+    const isSession = now >= quote.sessionStart && now < quote.sessionEnd && quote.asOf >= quote.sessionStart;
+    session.textContent = stale ? "Saved" : isSession ? "May be delayed" : "Last close";
+    move.classList.toggle("up", quote.change > 0);
+    move.classList.toggle("down", quote.change < 0);
+    move.textContent = marketPercent(quote.change);
+    const stamp = marketDate.format(quote.asOf);
+    const priceEl = document.querySelector('[data-market-price="' + ticker + '"]');
+    showMarketPrice(priceEl, quote.price, ticker, stamp);
+    move.title = "Yahoo Finance · " + stamp + " HKT";
+    move.setAttribute("aria-label", ticker + " " + move.textContent + " vs prior close, " + session.textContent);
+  }
+}
+function showMarketPrice(element, value, ticker, stamp){
+  if (!element || !Number.isFinite(value) || value <= 0) return;
+  const index = ticker === "SPX" || ticker === "HSI";
+  const format = index
+    ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
+    : { style: "currency", currency: "USD", maximumFractionDigits: ticker === "BTC" ? 0 : 2 };
+  element.textContent = new Intl.NumberFormat("en-US", format).format(value);
+  const unit = index ? "index points" : "USD";
+  element.title = unit + " · " + stamp + " HKT";
+  element.setAttribute("aria-label", element.textContent + " " + unit);
+}
+function marketPercent(value){
+  return new Intl.NumberFormat("en-HK", {
+    signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2
+  }).format(value) + "%";
+}
+function marketYahooChartUrl(symbol, range, interval){
+  return "https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(symbol) + "?" + new URLSearchParams({range,interval});
+}
+function refreshMarketEquities(){
+  if (marketEquityPending) return marketEquityPending;
+  marketEquityPending = Promise.all(Object.entries(marketEquitySymbols).map(async ([ticker, symbol]) => {
+    try {
+      const response = await fetch(marketYahooChartUrl(symbol, "1d", "1d"), { signal: AbortSignal.timeout(11000) });
+      if (!response.ok) throw new Error("Quote unavailable");
+      const meta = (await response.json()).chart?.result?.[0]?.meta;
+      const price = Number(meta?.regularMarketPrice);
+      const previousClose = Number(meta?.chartPreviousClose ?? meta?.previousClose);
+      const asOf = Number(meta?.regularMarketTime) * 1000;
+      if (meta?.symbol !== symbol || ![price, previousClose, asOf].every(n => Number.isFinite(n) && n > 0)) throw new Error("Invalid quote");
+      const previous = marketEquityCache[ticker];
+      if (previous && asOf < previous.asOf) throw new Error("Older quote");
+      const period = meta.currentTradingPeriod?.regular;
+      marketEquityCache[ticker] = {
+        price, change: (price / previousClose - 1) * 100, asOf, checked: Date.now(),
+        sessionStart: Number(period?.start) * 1000, sessionEnd: Number(period?.end) * 1000
+      };
+      marketEquityFailed.delete(ticker);
+    } catch {
+      marketEquityFailed.add(ticker);
+    }
+  })).finally(() => {
+    store.set("marketEquityCache", marketEquityCache);
+    marketEquityPending = null;
+    renderMarketEquities();
+  });
+  return marketEquityPending;
+}
+renderMarketEquities();
+refreshMarketEquities();
+setInterval(() => { if (!saverOn) refreshMarketEquities(); }, marketEquityRefreshMs);
+renderMarketBtc();
+renderMarketNews();
+refreshMarketBtc();
+refreshMarketNews();
+setInterval(() => { if (!saverOn) refreshMarketBtc(); }, marketBtcRefreshMs);
+setInterval(() => { if (!saverOn) refreshMarketNews(); }, marketNewsRefreshMs);
+
+
+/* ---- Market charts ---- */
+const marketChartAssets = {
+  SPX: { name: "S&P 500", symbol: marketEquitySymbols.SPX },
+  XLK: { name: "US tech (XLK)", symbol: marketEquitySymbols.XLK },
+  BTC: { name: "Bitcoin", symbol: "BTC-USD" },
+  HSI: { name: "Hang Seng", symbol: marketEquitySymbols.HSI }
+};
+const marketChartRanges = {
+  "1D": { range: "1d", interval: "5m", label: "1 day" },
+  "5D": { range: "5d", interval: "30m", label: "5 days" },
+  "1M": { range: "1mo", interval: "1d", label: "1 month" },
+  "3M": { range: "3mo", interval: "1d", label: "3 months" },
+  "1Y": { range: "1y", interval: "1wk", label: "1 year" }
+};
+const marketChartCache = new Map();
+const marketChartLoads = new Map();
+const marketChartTime = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+const marketChartDay = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", month: "short", day: "numeric"
+});
+const marketChartFullTime = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+});
+const marketChartFullDay = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "UTC", year: "numeric", month: "short", day: "numeric"
+});
+const marketChartAxisNumber = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+let marketChartAsset = "SPX";
+let marketChartRange = "1M";
+let marketChartSelection = null;
+let marketChartPoints = [];
+let marketChartAxis = null;
+let marketChartOpener;
+
+function marketChartKey(){
+  return marketChartAsset + "|" + marketChartRange;
+}
+function marketChartPrice(value){
+  const isIndex = marketChartAsset === "SPX" || marketChartAsset === "HSI";
+  return new Intl.NumberFormat("en-US", isIndex
+    ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
+    : { style: "currency", currency: "USD", maximumFractionDigits: marketChartAsset === "BTC" ? 0 : 2 }
+  ).format(value) + (isIndex ? " pts" : "");
+}
+function marketChartReadout(){
+  const end = marketChartPoints.at(-1);
+  if (!end) return;
+  const first = marketChartPoints[0];
+  const point = marketChartPoints[marketChartSelection] || end;
+  const value = marketChartPrice(point.price);
+  $("marketChartValue").textContent = value;
+  const daily = marketChartRanges[marketChartRange].interval.endsWith("m") === false;
+  const date = (daily ? marketChartFullDay : marketChartFullTime).format(point.at);
+  const selected = marketChartSelection !== null;
+  $("marketChartPoint").textContent = selected ? date : "Latest plotted · " + date;
+  const change = (end.price / first.price - 1) * 100;
+  const move = $("marketChartChange");
+  move.textContent = marketPercent(change);
+  move.title = "Change from first to last plotted price";
+  move.classList.toggle("up", change > 0);
+  move.classList.toggle("down", change < 0);
+  $("marketChartCanvas").setAttribute("aria-label",
+    marketChartAssets[marketChartAsset].name + ", " + marketChartRanges[marketChartRange].label + ". " +
+    value + " on " + date + ". Period change " + marketPercent(change) + ". Use left and right arrows to inspect prices.");
+}
+function paintMarketChart(){
+  if (!marketChartPoints.length || $("marketChartPlot").hidden) return;
+  const canvas = $("marketChartCanvas"), rect = canvas.getBoundingClientRect();
+  const width = rect.width, height = rect.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx || width < 120 || height < 95) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * dpr), pixelHeight = Math.round(height * dpr);
+  if (canvas.width !== pixelWidth || canvas.height !== pixelHeight){
+    canvas.width = pixelWidth; canvas.height = pixelHeight;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const style = getComputedStyle(canvas);
+  const line = style.getPropertyValue("--line").trim(), muted = style.getPropertyValue("--muted").trim();
+  const axisColor = style.getPropertyValue("--text").trim();
+  const first = marketChartPoints[0], last = marketChartPoints.at(-1);
+  const color = style.getPropertyValue(last.price < first.price ? "--red" : "--soon").trim();
+  const values = marketChartPoints.map(point => point.price);
+  const low = Math.min(...values), high = Math.max(...values);
+  const pad = Math.max((high - low) * 0.1, high * 0.0005);
+  const min = low - pad, max = high + pad;
+  ctx.font = "12px system-ui";
+  const plotLeft = Math.max(52, ctx.measureText(marketChartAxisNumber.format(max)).width + 20);
+  const plotRight = width - 17, top = 16, bottom = height - 30;
+  const x = ms => plotLeft + (ms - first.at) / (last.at - first.at) * (plotRight - plotLeft);
+  const y = price => bottom - (price - min) / (max - min) * (bottom - top);
+  marketChartAxis = { plotLeft, plotRight, first: first.at, last: last.at };
+  ctx.fillStyle = muted;
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "right";
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1;
+  for (let lineIndex = 0; lineIndex < 5; lineIndex++){
+    const value = min + (max - min) * lineIndex / 4;
+    const atY = y(value);
+    ctx.beginPath(); ctx.moveTo(plotLeft, atY); ctx.lineTo(plotRight, atY); ctx.stroke();
+    ctx.fillText(marketChartAxisNumber.format(value), plotLeft - 8, atY);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  marketChartPoints.forEach((point, i) => {
+    if (i) ctx.lineTo(x(point.at), y(point.price));
+    else ctx.moveTo(x(point.at), y(point.price));
+  });
+  ctx.stroke();
+  ctx.fillStyle = muted;
+  const dateFormatter = marketChartRange === "1D" ? marketChartTime : marketChartDay;
+  const tickPositions = width < 420 ? [0, 1] : [0, 0.5, 1];
+  for (const f of tickPositions){
+    ctx.textAlign = f === 0 ? "left" : f === 1 ? "right" : "center";
+    ctx.fillText(dateFormatter.format(first.at + f * (last.at - first.at)), plotLeft + f * (plotRight - plotLeft), height - 12);
+  }
+  const selected = marketChartPoints[marketChartSelection] || last;
+  const sx = x(selected.at), sy = y(selected.price);
+  if (marketChartSelection !== null){
+    ctx.strokeStyle = axisColor;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(sx, top); ctx.lineTo(sx, bottom); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(sx, sy, 4, 0, 2 * Math.PI); ctx.fill();
+  marketChartReadout();
+}
+function getMarketChartHistory(asset, rangeName){
+  const key = asset + "|" + rangeName;
+  const cached = marketChartCache.get(key);
+  if (cached && Date.now() - cached.at < 5 * 60000) return Promise.resolve(cached.points);
+  if (marketChartLoads.has(key)) return marketChartLoads.get(key);
+  const {symbol} = marketChartAssets[asset];
+  const {range, interval} = marketChartRanges[rangeName];
+  const request = (async () => {
+    try {
+      const endpoint = marketYahooChartUrl(symbol, range, interval);
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error("Chart feed unavailable");
+      const result = (await response.json()).chart?.result?.[0];
+      if (result?.meta?.symbol !== symbol) throw new Error("Wrong chart symbol");
+      const close = result.indicators?.quote?.[0]?.close || [];
+      const points = (result.timestamp || []).map((time, i) => ({ at: Number(time) * 1000, price: close[i] }))
+        .filter(p => Number.isFinite(p.at) && p.at > 0 && Number.isFinite(p.price) && p.price > 0)
+        .sort((a,b) => a.at - b.at);
+      if (points.length < 2 || points.at(-1).at <= points[0].at) throw new Error("Not enough price history");
+      marketChartCache.set(key, { at: Date.now(), points });
+      return points;
+    } finally {
+      marketChartLoads.delete(key);
+    }
+  })();
+  marketChartLoads.set(key, request);
+  return request;
+}
+function showMarketChartPoints(points){
+  marketChartPoints = points;
+  marketChartSelection = null;
+  $("marketChartReadout").hidden = false;
+  $("marketChartPlot").hidden = false;
+  marketChartReadout();
+  requestAnimationFrame(paintMarketChart);
+}
+async function loadMarketChart(){
+  const key = marketChartKey(), cached = marketChartCache.get(key);
+  const status = $("marketChartStatus");
+  const controls = [
+    [$("marketChartAssets"), marketChartAsset], [$("marketChartRanges"), marketChartRange]
+  ];
+  for (const [bar, current] of controls){
+    for (const button of bar.children) button.setAttribute("aria-pressed", String(button.dataset.value === current));
+  }
+  $("marketChartTitle").textContent = marketChartAssets[marketChartAsset].name + " chart";
+  $("marketChartRetry").hidden = true;
+  marketChartPoints = [];
+  marketChartAxis = null;
+  $("marketChartReadout").hidden = true;
+  $("marketChartPlot").hidden = true;
+  if (cached) showMarketChartPoints(cached.points);
+  status.textContent = cached ? "" : "Loading price history…";
+  try {
+    const points = await getMarketChartHistory(marketChartAsset, marketChartRange);
+    if (marketChartKey() !== key || !$("marketChart").classList.contains("open")) return;
+    status.textContent = "";
+    showMarketChartPoints(points);
+  } catch {
+    if (marketChartKey() !== key || !$("marketChart").classList.contains("open")) return;
+    status.textContent = cached ? "Price feed unavailable · showing saved chart" : "Price history is temporarily unavailable.";
+    $("marketChartRetry").hidden = false;
+  }
+}
+function openMarketChart(asset, opener){
+  marketChartAsset = asset;
+  marketChartOpener = opener;
+  $("marketChart").classList.add("open");
+  $("marketChartClose").focus();
+  loadMarketChart();
+}
+function closeMarketChart(){
+  $("marketChart").classList.remove("open");
+  marketChartOpener?.focus();
+}
+for (const [box, labels, choose] of [
+  [$("marketChartAssets"), Object.entries(marketChartAssets).map(([id, asset]) => [id, asset.name]), id => { marketChartAsset = id; }],
+  [$("marketChartRanges"), Object.entries(marketChartRanges).map(([id, range]) => [id, id, range.label]), id => { marketChartRange = id; }]
+]){
+  for (const [id, text, fullLabel] of labels){
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.dataset.value = id;
+    button.textContent = text;
+    if (fullLabel) button.setAttribute("aria-label", fullLabel);
+    button.onclick = () => { if (button.getAttribute("aria-pressed") !== "true"){ choose(id); loadMarketChart(); } };
+    box.append(button);
+  }
+}
+for (const button of document.querySelectorAll("[data-market-chart]")){
+  button.onclick = () => openMarketChart(button.dataset.marketChart || marketChartAsset, button);
+}
+$("marketChartClose").onclick = closeMarketChart;
+$("marketChartRetry").onclick = loadMarketChart;
+$("marketChart").addEventListener("keydown", event => marketDialogKeys(event, $("marketChart"), closeMarketChart));
+const marketChartCanvas = $("marketChartCanvas");
+function inspectMarketChart(event){
+  if (!marketChartAxis || marketChartPoints.length < 2) return;
+  const {plotLeft, plotRight, first, last} = marketChartAxis;
+  const position = event.clientX - marketChartCanvas.getBoundingClientRect().left;
+  const at = first + (last - first) * Math.max(0, Math.min(1, (position - plotLeft) / (plotRight - plotLeft)));
+  const selected = marketChartPoints.reduce((closest, point, i) =>
+    Math.abs(point.at - at) < Math.abs(marketChartPoints[closest].at - at) ? i : closest, 0);
+  if (marketChartSelection !== selected){
+    marketChartSelection = selected;
+    paintMarketChart();
+  }
+}
+marketChartCanvas.addEventListener("pointerdown", inspectMarketChart);
+marketChartCanvas.addEventListener("pointermove", event => {
+  if (event.pointerType !== "touch" || event.buttons) inspectMarketChart(event);
+});
+marketChartCanvas.addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key) || !marketChartPoints.length) return;
+  event.preventDefault();
+  const last = marketChartPoints.length - 1;
+  const current = marketChartSelection ?? last;
+  marketChartSelection = event.key === "Home" ? 0 : event.key === "End" ? last
+    : Math.max(0, Math.min(last, current + (event.key === "ArrowLeft" ? -1 : 1)));
+  paintMarketChart();
+});
+new ResizeObserver(paintMarketChart).observe($("marketChartPlot"));
+
+
+/* ---- Sports fixtures ---- */
+const sportsApi = "https://site.api.espn.com/apis/site/v2/sports/";
+const sportsDayMs = 86400000;
+const sportsWeekMs = 7 * sportsDayMs;
+const sportsUnitedRefreshMs = 20 * 60000;
+const sportsMarqueeRefreshMs = 60 * 60000;
+const sportsClubId = "360";
+const sportsClubGroups = [
+  ["arsenal", "chelsea", "liverpool", "manchester city", "newcastle united", "tottenham", "aston villa"],
+  ["barcelona", "real madrid", "atletico madrid"],
+  ["bayern munich", "borussia dortmund", "bayer leverkusen", "rb leipzig"],
+  ["inter milan", "ac milan", "juventus", "napoli", "as roma"],
+  ["paris saint germain", "marseille", "as monaco"]
+].map(group => new Set(group));
+const sportsRivalries = [
+  ["liverpool", "everton"], ["arsenal", "tottenham"], ["celtic", "rangers"],
+  ["real madrid", "barcelona"], ["real madrid", "atletico madrid"],
+  ["inter milan", "ac milan"], ["bayern munich", "borussia dortmund"],
+  ["paris saint germain", "marseille"], ["benfica", "porto"]
+];
+const sportsAliases = {
+  "man city": "manchester city", "spurs": "tottenham", "tottenham hotspur": "tottenham",
+  "internazionale": "inter milan", "inter": "inter milan", "milan": "ac milan",
+  "roma": "as roma", "psg": "paris saint germain", "monaco": "as monaco",
+  "paris sg": "paris saint germain", "olympique marseille": "marseille"
+};
+const sportsFixtureDate = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", weekday: "short", day: "numeric", month: "short",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+const sportsFixtureDay = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", weekday: "short", day: "numeric", month: "short"
+});
+const sportsProviderDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+});
+let sportsFixtureCache = store.get("sportsFixtureCache") || {};
+const sportsAttempted = new Set();
+const sportsFailed = new Set();
+const sportsRequests = new Map();
+
+function sportsClubKey(team){
+  const text = (team?.displayName || team?.shortDisplayName || "").toLowerCase()
+    .normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+  return sportsAliases[text] || text;
+}
+function sportsScore(value){
+  const score = typeof value === "object" ? value?.displayValue ?? value?.value : value;
+  return /^\d+(?:\s*\(\d+\))?$/.test(String(score)) ? String(score) : null;
+}
+function sportsCrest(team, sport){
+  const logos = [team?.logo, ...(team?.logos || []).map(logo => logo.href)];
+  for (const value of logos){
+    const href = marketLink(value);
+    if (!href) continue;
+    const url = new URL(href);
+    if (url.protocol === "https:" && url.hostname === "a.espncdn.com" && url.pathname.startsWith("/i/teamlogos/")) return url.href;
+  }
+  const id = String(team?.id || "");
+  return sport === "soccer" && /^\d+$/.test(id) ? "https://a.espncdn.com/i/teamlogos/soccer/500/" + id + ".png" : null;
+}
+function normalizeSportsGame(event, sport){
+  const comp = event.competitions?.[0];
+  const state = comp?.status?.type || event.status?.type;
+  const at = Date.parse(event.date || comp?.date);
+  const a = comp?.competitors?.find(side => side.homeAway === "away");
+  const h = comp?.competitors?.find(side => side.homeAway === "home");
+  const home = h?.team?.shortDisplayName || h?.team?.displayName;
+  const away = a?.team?.shortDisplayName || a?.team?.displayName;
+  const excluded = /POSTPON|CANCEL|ABANDON|SUSPEND|FORFEIT/i.test(state?.name || "");
+  if (!event.id || !Number.isFinite(at) || !home || !away || !state || excluded) return null;
+  const notes = (comp.notes || []).map(note => note.headline).filter(Boolean);
+  const isFinals = sport === "nba" && notes.some(note => /\bNBA Finals\b/i.test(note));
+  const link = event.links?.map(item => marketLink(item.href)).find(Boolean);
+  const fallback = sport === "nba" ? "https://www.espn.com/nba/game/_/gameId/" : "https://www.espn.com/soccer/match/_/gameId/";
+  const id = String(event.id);
+  return {
+    id, sport, at, home, away, isFinals,
+    homeId: String(h.team?.id || h.id || ""), awayId: String(a.team?.id || a.id || ""),
+    roundSlug: event.season?.slug || "", seasonType: event.season?.type,
+    phaseLabel: notes.find(note => /play.in|round|finals?/i.test(note)) || "",
+    leagueId: event.league?.id || event.uid?.match(/(?:^|~)l:(\d+)(?:~|$)/)?.[1] || "",
+    homeKey: sportsClubKey(h.team), awayKey: sportsClubKey(a.team),
+    homeCrest: sportsCrest(h.team, sport), awayCrest: sportsCrest(a.team, sport),
+    includesUnited: [h,a].some(side => String(side.team?.id || side.id) === sportsClubId),
+    homeScore: sportsScore(h.score), awayScore: sportsScore(a.score),
+    state: state.state, completed: state.completed === true,
+    timeKnown: event.timeValid !== false && comp.timeValid !== false,
+    category: isFinals ? notes.find(note => /\bNBA Finals\b/i.test(note))
+      : event.league?.abbreviation || event.league?.shortName || "",
+    series: comp.series?.summary || "", note: notes.join(" "),
+    href: link || fallback + encodeURIComponent(id)
+  };
+}
+async function fetchSportsGames(path, sport){
+  const response = await fetch(sportsApi + path, { signal: AbortSignal.timeout(11000) });
+  if (!response.ok) throw new Error("Schedule feed unavailable");
+  const data = await response.json();
+  if (!Array.isArray(data.events)) throw new Error("Invalid schedule data");
+  return data.events.map(event => normalizeSportsGame(event, sport)).filter(Boolean);
+}
+function sportsProviderDate(ms){
+  const parts = sportsProviderDay.formatToParts(ms);
+  return ["year", "month", "day"].map(part => parts.find(item => item.type === part).value).join("");
+}
+function sportsMarqueeRank(game){
+  if (game.includesUnited) return 0;
+  if (game.isFinals) return 4;
+  if (game.sport !== "soccer") return 0;
+  const [home,away] = [game.homeKey,game.awayKey];
+  if (sportsRivalries.some(pair => pair.includes(home) && pair.includes(away))) return 3;
+  const hGroup = sportsClubGroups.find(group => group.has(home));
+  const aGroup = sportsClubGroups.find(group => group.has(away));
+  if (hGroup && aGroup) return 2;
+  return 0;
+}
+async function fetchSportsMarquee(){
+  const now = Date.now();
+  const days = [...new Set(Array.from({length:9}, (_,i) => sportsProviderDate(now + (i - 1) * sportsDayMs)))];
+  const results = [], work = [];
+  for (const day of days){
+    work.push(["soccer/all/scoreboard?dates=" + day + "&limit=250", "soccer"]);
+    if (/^\d{4}(05|06|07)/.test(day)) work.push(["basketball/nba/scoreboard?dates=" + day, "nba"]);
+  }
+  for (let i = 0; i < work.length; i += 4){
+    const batch = await Promise.allSettled(work.slice(i,i+4).map(([url, sport]) => fetchSportsGames(url,sport)));
+    results.push(...batch);
+  }
+  const succeeded = results.filter(result => result.status === "fulfilled");
+  if (!succeeded.length) throw new Error("Week’s fixtures unavailable");
+  const unique = new Map();
+  for (const result of succeeded){
+    for (const game of result.value){
+      const rank = sportsMarqueeRank(game);
+      if (!rank || game.state !== "pre" || game.at < now || game.at >= now + sportsWeekMs) continue;
+      unique.set(game.sport + game.id, { ...game, rank });
+    }
+  }
+  const games = [...unique.values()].sort((a,b) => b.rank - a.rank || a.at - b.at).slice(0,6);
+  await addSportsCompetitions(games);
+  return { games, competitionLabels: true, partial: succeeded.length !== results.length };
+}
+async function addSportsCompetitions(games){
+  const known = new Map((sportsFixtureCache.marquee?.games || [])
+    .filter(game => game.leagueId && game.category).map(game => [String(game.leagueId), game.category]));
+  const fixturesByLeague = new Map();
+  for (const game of games){
+    if (game.sport !== "soccer" || game.category) continue;
+    const key = game.leagueId ? String(game.leagueId) : game.id + ":match";
+    if (known.has(key)){
+      game.category = known.get(key);
+      continue;
+    }
+    if (!fixturesByLeague.has(key)) fixturesByLeague.set(key, []);
+    fixturesByLeague.get(key).push(game);
+  }
+  await Promise.allSettled([...fixturesByLeague.values()].map(async fixtures => {
+    const game = fixtures[0];
+    const response = await fetch(sportsApi + "soccer/all/summary?event=" + encodeURIComponent(game.id), {
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return;
+    const league = (await response.json()).header?.league;
+    if (!league || (game.leagueId && league.id && String(league.id) !== String(game.leagueId))) return;
+    const name = league.name || league.shortName || league.abbreviation;
+    if (name) for (const fixture of fixtures) fixture.category = name;
+  }));
+}
+function sportsRefresh(key, interval, fetchGames, force = false){
+  if (sportsRequests.has(key)) return sportsRequests.get(key);
+  const saved = sportsFixtureCache[key];
+  const ready = saved?.games?.every(game => Object.hasOwn(game, "homeCrest")) && (key !== "marquee" || saved.competitionLabels);
+  if (!force && ready && Date.now() - saved.checked < interval) return Promise.resolve();
+  const request = (async () => {
+    try {
+      sportsFixtureCache[key] = { ...await fetchGames(), checked: Date.now() };
+      store.set("sportsFixtureCache", sportsFixtureCache);
+      sportsFailed.delete(key);
+    } catch {
+      sportsFailed.add(key);
+    } finally {
+      sportsRequests.delete(key);
+      sportsAttempted.add(key);
+      renderSportsFixtures();
+    }
+  })();
+  sportsRequests.set(key, request);
+  return request;
+}
+function loadSportsFixtures(force = false){
+  return Promise.all([
+    sportsRefresh("unitedNext",sportsUnitedRefreshMs,async () => ({
+      games: await fetchSportsGames("soccer/all/teams/360/schedule?fixture=true", "soccer")
+    }),force),
+    sportsRefresh("unitedResults",sportsUnitedRefreshMs,async () => ({
+      games: await fetchSportsGames("soccer/all/teams/360/schedule", "soccer")
+    }),force),
+    sportsRefresh("marquee",sportsMarqueeRefreshMs,fetchSportsMarquee,force)
+  ]);
+}
+function sportsMatchup(game, result = false){
+  if (result && game.homeScore !== null && game.awayScore !== null) return game.home + " " + game.homeScore + "–" + game.awayScore + " " + game.away;
+  return game.sport === "nba" ? game.away + " at " + game.home : game.home + " vs " + game.away;
+}
+function sportsFixtureTime(game){
+  return game.timeKnown ? sportsFixtureDate.format(game.at) + " HKT" : sportsFixtureDay.format(game.at) + " · time TBD";
+}
+const sportsClock = new Intl.DateTimeFormat("en-HK", {
+  timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+function sportsMatchText(tag, className, text){
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text;
+  return node;
+}
+function sportsTeamBadge(name, side, crest, showSide = true){
+  const team = document.createElement("span");
+  team.className = "sports-team " + side.toLowerCase();
+  if (crest){
+    const image = document.createElement("img");
+    image.className = "sports-crest";
+    image.alt = "";
+    image.width = image.height = 32;
+    image.decoding = "async";
+    image.loading = "lazy";
+    image.addEventListener("error", () => image.remove(), { once: true });
+    image.src = crest;
+    team.append(image);
+  }
+  const label = sportsMatchText("span", "sports-team-name", name);
+  if (showSide) label.prepend(sportsMatchText("small", "", side));
+  team.append(label);
+  return team;
+}
+function sportsKickoffBadge(game, result = false){
+  const score = result && game.homeScore !== null && game.awayScore !== null;
+  const main = score ? game.homeScore + "–" + game.awayScore
+    : result ? "—" : game.timeKnown ? sportsClock.format(game.at) : "TBD";
+  const sub = result ? "Full time" : game.timeKnown ? "HKT" : "Time to be confirmed";
+  const center = document.createElement("span");
+  center.className = "sports-kick" + (score ? " final" : "");
+  center.append(sportsMatchText("span", "sports-match-date", sportsFixtureDay.format(game.at)),
+    sportsMatchText("strong", "", main), sportsMatchText("small", "", sub));
+  return center;
+}
+function sportsAddGame(list, game, { label = "", result = false } = {}){
+  const link = document.createElement("a");
+  link.className = label === "Next" ? "sports-match next" : "sports-match";
+  const href = marketLink(game.href) || "https://www.espn.com/";
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  const date = sportsFixtureDay.format(game.at);
+  link.setAttribute("aria-label", [label, sportsMatchup(game, result), result ? date : sportsFixtureTime(game), game.category, game.series, "opens in a new tab"].filter(Boolean).join(", "));
+  const head = document.createElement("div");
+  head.className = "sports-match-head";
+  head.append(sportsMatchText("span", "", [label, game.category].filter(Boolean).join(" · ") || "Competition unavailable"),
+    sportsMatchText("span", "", "↗"));
+  const home = sportsTeamBadge(game.home, "Home", game.homeCrest);
+  const away = sportsTeamBadge(game.away, "Away", game.awayCrest);
+  link.append(head, home, sportsKickoffBadge(game, result), away);
+  if (game.series) link.append(sportsMatchText("div", "sports-match-meta", game.series));
+  list.append(link);
+}
+function sportsEmpty(list, text){
+  const note = document.createElement("p");
+  note.className = "sports-note";
+  note.textContent = text;
+  list.append(note);
+}
+function renderSportsFixtures(){
+  const now = Date.now();
+  const future = (sportsFixtureCache.unitedNext?.games || [])
+    .filter(g => g.includesUnited && (g.state === "pre" && g.at >= now || g.state === "in"))
+    .sort((a,b) => a.at - b.at);
+  const latest = (sportsFixtureCache.unitedResults?.games || [])
+    .filter(g => g.includesUnited && g.completed && g.at <= now)
+    .sort((a,b) => b.at - a.at)[0];
+  const matches = (sportsFixtureCache.marquee?.games || [])
+    .filter(g => g.at >= now && g.at < now + sportsWeekMs).slice(0,6);
+  const condition = (key, empty, loading) => sportsFailed.has(key) ? "Schedule unavailable" :
+    sportsFixtureCache[key] || sportsAttempted.has(key) ? empty : loading;
+  const noBig = condition("marquee", sportsFixtureCache.marquee?.partial ? "Week’s schedule is incomplete" : "None in the next 7 days", "Checking this week…");
+  const next = future[0], nextTile = $("sportsTileUnited");
+  if (next){
+    nextTile.replaceChildren(
+      sportsTeamBadge(next.home, "Home", next.homeCrest, false),
+      sportsKickoffBadge(next),
+      sportsTeamBadge(next.away, "Away", next.awayCrest, false));
+    $("sportsTile").setAttribute("aria-label", "United’s next match, " + sportsMatchup(next) + ", " + sportsFixtureTime(next) + ". Open full schedule.");
+  } else {
+    nextTile.textContent = condition("unitedNext","No upcoming match listed","Loading fixture…");
+    $("sportsTile").removeAttribute("aria-label");
+  }
+  const united = $("sportsUnitedGames"), marquee = $("sportsMarqueeGames");
+  united.replaceChildren();
+  marquee.replaceChildren();
+  if (future.length) future.slice(0,3).forEach((game,i) => sportsAddGame(united,game,{label:i === 0 ? "Next" : "Upcoming"}));
+  else sportsEmpty(united,nextTile.textContent);
+  if (latest) sportsAddGame(united,latest,{label:"Latest result",result:true});
+  else sportsEmpty(united,condition("unitedResults","No result listed","Loading result…"));
+  for (const game of matches) sportsAddGame(marquee,game);
+  if (!matches.length) sportsEmpty(marquee,noBig);
+  $("sportsStatus").textContent = sportsFailed.size ? "Some schedules couldn’t refresh. Saved fixtures may be shown."
+    : sportsFixtureCache.marquee?.partial ? "Some dates couldn’t load. The big-game list may be incomplete."
+    : "Hong Kong time · Source: ESPN";
+}
+$("sportsTile").onclick = event => openSportsHub("fixtures",event.currentTarget);
+function closeSportsFixtures(){
+  ++hubRenderRevision;
+  $("sportsFixtures").classList.remove("open");
+  (hubOpeningControl?.isConnected ? hubOpeningControl : $("sportsTile")).focus();
+}
+$("sportsClose").onclick = closeSportsFixtures;
+$("sportsFixtures").addEventListener("keydown", event => marketDialogKeys(event, $("sportsFixtures"), closeSportsFixtures));
+renderSportsFixtures();
+loadSportsFixtures();
+setInterval(() => { if (!saverOn){ renderSportsFixtures(); loadSportsFixtures(); } }, 5 * 60000);
+
+
+
+/* ---- Sports hub data ---- */
+const hubSite = "https://site.api.espn.com";
+const hubLeagues = [
+  { id: "eng.1", name: "Premier League" }, { id: "esp.1", name: "La Liga" },
+  { id: "ger.1", name: "Bundesliga" }, { id: "ita.1", name: "Serie A" },
+  { id: "fra.1", name: "Ligue 1" }, { id: "uefa.champions", name: "Champions League", ucl: true }
+];
+const hubCups = [{ id: "uefa.euro", name: "Euros" }, { id: "fifa.world", name: "World Cup" }];
+const hubDay = 86400000;
+const hubMinute = 60000;
+const hubCache = new Map(), hubRequests = new Map();
+const hubMonths = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const hubNbaRounds = ["Play-In","First round","Conference semifinals","Conference finals","NBA Finals","Other playoff games"];
+let hubActiveCups = [];
+
+function hubCached(key, lifetime, load){
+  const cached = hubCache.get(key);
+  if (cached && Date.now() - cached.at < lifetime) return Promise.resolve(cached.value);
+  if (hubRequests.has(key)) return hubRequests.get(key);
+  const request = Promise.resolve().then(load).then(value => {
+    hubCache.set(key, { value, at: Date.now() });
+    return value;
+  }).finally(() => hubRequests.delete(key));
+  hubRequests.set(key, request);
+  return request;
+}
+async function hubJson(url){
+  const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error("Sports feed unavailable");
+  return response.json();
+}
+function hubStandings(league){
+  return hubCached("standings:" + league, 15 * hubMinute, async () => {
+    const body = await hubJson(hubSite + "/apis/v2/sports/soccer/" + league + "/standings");
+    const groups = (body.children || [body]).filter(group => group.standings?.entries?.length).map((group,i) => ({
+      id: String(i), name: group.name || "Table",
+      rows: group.standings.entries.map((entry,index) => {
+        const stats = Object.fromEntries((entry.stats || []).map(stat => [stat.name, stat]));
+        const rowValue = key => stats[key]?.displayValue || String(stats[key]?.value ?? "—");
+        return { id: String(entry.team?.id || ""), name: entry.team?.shortDisplayName || entry.team?.displayName || "—",
+          crest: sportsCrest(entry.team, "soccer"), rank: Number(stats.rank?.value) || index + 1,
+          played: rowValue("gamesPlayed"), difference: rowValue("pointDifferential"), points: rowValue("points") };
+      }).sort((a,b) => a.rank - b.rank)
+    }));
+    if (!groups.length) throw new Error("Standings are unavailable");
+    return groups;
+  });
+}
+function hubSoccerCalendar(league){
+  return hubCached("calendar:" + league, 60 * hubMinute, async () => {
+    const body = await hubJson(sportsApi + "soccer/" + league + "/scoreboard");
+    const calendar = (body.leagues?.[0]?.calendar || []).find(item => Array.isArray(item?.entries));
+    return (calendar?.entries || []).filter(item => Date.parse(item.startDate) < Date.parse(item.endDate))
+      .map((item,i) => ({ id: String(i), name: item.label, ...hubCalendarWindow(item) }));
+  });
+}
+function hubCalendarWindow(item){
+  const rawStart = Date.parse(item.startDate), rawEnd = Date.parse(item.endDate);
+  const detail = /^([a-z]{3,})\s+(\d{1,2})(?:\s*[-–]\s*(?:([a-z]{3,})\s+)?(\d{1,2}))?$/i.exec(item.detail?.trim() || "");
+  if (!detail) return { start: rawStart, end: rawEnd };
+  const findDate = (month,day) => {
+    const monthIndex = hubMonths.indexOf(month.toLowerCase().slice(0,3));
+    for (let year = new Date(rawStart).getUTCFullYear(); year <= new Date(rawEnd).getUTCFullYear(); year++){
+      const date = Date.UTC(year,monthIndex,+day,12);
+      if (monthIndex >= 0 && date >= rawStart - hubDay && date <= rawEnd + hubDay) return date;
+    }
+    return null;
+  };
+  const first = findDate(detail[1],detail[2]), last = findDate(detail[3] || detail[1],detail[4] || detail[2]);
+  return first === null || last === null || first > last
+    ? { start: rawStart, end: rawEnd }
+    : { start: first - hubDay / 2, end: last + hubDay / 2 };
+}
+function hubDates(start,end){
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end) return [];
+  const first = Date.parse(sportsProviderDate(start).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3") + "T12:00:00Z");
+  const last = sportsProviderDate(end);
+  const days = [];
+  for (let day = first; days.length < 75 && sportsProviderDate(day) <= last; day += hubDay) days.push(sportsProviderDate(day));
+  return days;
+}
+function hubScoreboard(sport, league, day){
+  const ttl = +(day) >= +(sportsProviderDate(Date.now() - 2 * hubDay)) ? 12 * hubMinute : 6 * 60 * hubMinute;
+  return hubCached("score:" + league + ":" + day, ttl, () =>
+    fetchSportsGames(sport + "/" + league + "/scoreboard?dates=" + day + (sport === "soccer" ? "&limit=200" : ""), sport === "soccer" ? "soccer" : "nba"));
+}
+async function hubScoreboards(sport,league,days){
+  const games = new Map();
+  let failed = 0;
+  for (let i = 0; i < days.length; i += 6){
+    const batch = await Promise.allSettled(days.slice(i,i+6).map(day => hubScoreboard(sport,league,day)));
+    for (const result of batch){
+      if (result.status === "fulfilled") for (const game of result.value) games.set(game.id,game);
+      else failed++;
+    }
+  }
+  if (days.length && failed === days.length) throw new Error("Match schedule unavailable");
+  return { games: [...games.values()].sort((a,b) => a.at - b.at), partial: failed > 0 };
+}
+function hubIsGroup(round){
+  return /group|league phase/i.test(round?.name || "");
+}
+function hubInRound(game,round){
+  // ESPN calendar labels and event slugs use different spellings for some rounds.
+  const classify = text => {
+    const name = text.toLowerCase().replace(/[-_]/g," ");
+    if (/group|league phase/.test(name)) return "group";
+    if (/playoff|play off/.test(name)) return "playoff";
+    if (/32/.test(name)) return "32";
+    if (/16/.test(name)) return "16";
+    if (/quarter/.test(name)) return "quarter";
+    if (/semi/.test(name)) return "semi";
+    if (/third|3rd/.test(name)) return "third";
+    if (/final/.test(name)) return "final";
+    return "";
+  };
+  const stage = classify(round.name), match = classify(game.roundSlug);
+  return !stage || !match || stage === match;
+}
+async function hubSoccerRound(league, round){
+  if (!round || round.start > Date.now() + 14 * hubDay) return { games: [], partial:false };
+  const {games,partial} = await hubScoreboards("soccer",league,hubDates(round.start,round.end));
+  return { games: games.filter(game => hubInRound(game,round)),partial };
+}
+async function hubFindCups(){
+  const now = Date.now();
+  const competitions = await Promise.allSettled(hubCups.map(async cup => {
+    const stages = await hubSoccerCalendar(cup.id);
+    if (!stages.length || !hubIsGroup(stages[0])) return null;
+    const start = stages[0].start, end = stages.at(-1).end;
+    if (now < start - 7 * hubDay || now >= end + 7 * hubDay) return null;
+    if (now < start){
+      const {games} = await hubScoreboards("soccer",cup.id,hubDates(now,now + 7 * hubDay));
+      if (!games.some(game => game.state === "pre" && game.at >= now && game.at <= now + 7 * hubDay)) return null;
+    }
+    return {...cup,stages,start,end};
+  }));
+  for (const [i,result] of competitions.entries()){
+    if (result.status === "rejected") continue;
+    hubActiveCups = hubActiveCups.filter(cup => cup.id !== hubCups[i].id);
+    if (result.value) hubActiveCups.push(result.value);
+  }
+  hubActiveCups = hubActiveCups.filter(cup => now < cup.end + 7 * hubDay);
+  renderSportsHubTabs();
+}
+function hubNbaWatched(){
+  return hubCached("nba:watched", 20 * hubMinute, async () => {
+    const athlete = await hubJson("https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966");
+    if (!athlete.athlete) throw new Error("Current team unavailable");
+    const profile = athlete.athlete;
+    const id = String(profile.team?.id || "");
+    return /^\d+$/.test(id) && !/retired|free.agent/i.test(profile.status?.type || "") ? id : "";
+  });
+}
+function hubNbaTeam(id){
+  return hubCached("nba:team:" + id, 15 * hubMinute, async () => {
+    const body = await hubJson(sportsApi + "basketball/nba/teams/" + encodeURIComponent(id) + "/schedule");
+    if (!body.team?.displayName || !Array.isArray(body.events)) throw new Error("NBA team schedule unavailable");
+    const games = body.events.map(event => normalizeSportsGame(event,"nba")).filter(Boolean);
+    const year = Number(body.season?.year);
+    if (Number.isInteger(year) && Math.max(...games.map(game => game.at)) < Date.now() + 3 * hubDay){
+      // ESPN team pages separate postseason games from the regular schedule.
+      try {
+        const post = await hubJson(sportsApi + "basketball/nba/teams/" + encodeURIComponent(id) + "/schedule?seasontype=3&season=" + year);
+        for (const event of post.events || []){
+          const game = normalizeSportsGame(event,"nba");
+          if (game && !games.some(other => other.id === game.id)) games.push(game);
+        }
+      } catch {}
+    }
+    return { team: body.team, games, year };
+  });
+}
+function hubNbaPostCalendar(year){
+  return hubCached("nba:calendar:" + year, 60 * hubMinute, async () => {
+    const body = await hubJson("https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/" + year + "/types/3/calendar/ondays");
+    const windows = (body.sections || []).filter(section => /play-in|postseason/i.test(section.label))
+      .map(section => ({ start: Date.parse(section.startDate), end: Date.parse(section.endDate) }))
+      .filter(window => window.start < window.end).sort((a,b) => a.start - b.start);
+    if (!windows.length) throw new Error("Playoff calendar unavailable");
+    return { start: windows[0].start, end: Math.max(...windows.map(window => window.end)) };
+  });
+}
+function hubNbaRound(game){
+  const phase = (game.phaseLabel || "").toLowerCase();
+  if (/play.in/.test(phase) || /play.in/.test(game.roundSlug)) return hubNbaRounds[0];
+  if (/nba finals/.test(phase)) return hubNbaRounds[4];
+  if (/semi/.test(phase)) return hubNbaRounds[2];
+  if (/conference finals|east finals|west finals/.test(phase)) return hubNbaRounds[3];
+  if (/first round|1st round|round 1/.test(phase)) return hubNbaRounds[1];
+  if (+game.seasonType === 3) return hubNbaRounds[5];
+  return "";
+}
+async function hubNbaPlayoffs(year,window){
+  const end = Math.min(Date.now() + 9 * hubDay,window.end);
+  const allDays = hubDates(window.start,end);
+  let days = allDays;
+  try {
+    const scoreboard = await hubCached("nba:dates:" + year, 60 * hubMinute, () => hubJson(sportsApi + "basketball/nba/scoreboard"));
+    const calendar = new Set((scoreboard.leagues?.[0]?.calendar || [])
+      .map(value => Date.parse(value)).filter(Number.isFinite).map(sportsProviderDate));
+    const confirmed = allDays.filter(day => calendar.has(day));
+    if (confirmed.length && allDays.indexOf(confirmed.at(-1)) >= allDays.length - 10) days = confirmed;
+  } catch {}
+  const {games,partial} = await hubScoreboards("basketball","nba",days);
+  return { games: games.filter(game => hubNbaRound(game)), partial };
+}
+
+
+/* ---- Sports hub views ---- */
+let hubView = "fixtures", hubLeague = "eng.1", hubMode = "table", hubSection = "", hubPage = 0;
+let hubRenderRevision = 0, hubOpeningControl, hubNbaModeChosen = false;
+const hubBody = $("hubBody"), hubStatus = $("hubStatus");
+const hubLeagueControls = $("hubLeagueControls"), hubModeControls = $("hubModeControls"), hubSectionControls = $("hubSectionControls");
+const hubPagination = $("hubPagination");
+const hubFixtureSection = $("sportsFixturesBoard");
+
+function hubButton(text,key,selected,choose){
+  const button = sportsMatchText("button","btn",text);
+  button.type = "button";
+  button.dataset.hubKey = key;
+  if (selected !== null) button.setAttribute("aria-pressed",String(selected));
+  button.onclick = choose;
+  return button;
+}
+function hubControls(box,items,active,choose,prefix){
+  const focused = document.activeElement?.dataset?.hubKey;
+  box.replaceChildren(...items.map(item => hubButton(item.name,prefix+item.id,item.id === active,() => choose(item.id))));
+  for (const button of box.children) if (button.dataset.hubKey === focused) button.focus({preventScroll:true});
+}
+function hubSelectSection(id){
+  hubSection = id; hubPage = 0; renderSportsHub();
+}
+function hubSelectMode(mode){
+  if (hubView === "nba") hubNbaModeChosen = true;
+  hubMode = mode; hubSection = ""; hubPage = 0; renderSportsHub();
+}
+function hubSelectLeague(id){
+  if (id === hubLeague) return;
+  hubLeague = id; hubMode = "table"; hubSection = ""; hubPage = 0; renderSportsHub();
+}
+function hubSelectView(id){
+  if (hubView === id) return;
+  hubView = id;
+  hubMode = id === "nba" ? "teams" : hubActiveCups.some(cup => cup.id === id) ? "matches" : "table";
+  hubNbaModeChosen = false;
+  hubSection = ""; hubPage = 0; renderSportsHub();
+}
+function renderSportsHubTabs(){
+  const tabs = [{id:"fixtures",name:"Fixtures"},{id:"standings",name:"Standings"},{id:"nba",name:"NBA"},...hubActiveCups];
+  hubControls($("sportsHubTabs"),tabs,hubView,hubSelectView,"hub-view-");
+  const shortcuts = $("hubHomeCups");
+  const key = hubActiveCups.map(cup => cup.id).join("|");
+  if (shortcuts.dataset.cupIds !== key){
+    shortcuts.dataset.cupIds = key;
+    shortcuts.replaceChildren(...hubActiveCups.map(cup =>
+      hubButton(cup.name + " ›","hub-home-" + cup.id,null,event => openSportsHub(cup.id,event.currentTarget))));
+  }
+  shortcuts.hidden = !hubActiveCups.length;
+}
+function openSportsHub(view,opener){
+  hubOpeningControl = opener;
+  $("sportsFixtures").classList.add("open");
+  $("sportsClose").focus();
+  if (view === hubView) renderSportsHub();
+  else hubSelectView(view);
+  renderSportsFixtures();
+  loadSportsFixtures();
+  hubFindCups().catch(() => {});
+}
+function hubEmpty(text){
+  hubBody.replaceChildren(sportsMatchText("p","hub-empty",text));
+}
+function hubPageItems(items,limit,noun){
+  const pages = Math.max(1,Math.ceil(items.length / limit));
+  hubPage = Math.max(0,Math.min(hubPage,pages - 1));
+  const from = hubPage * limit;
+  if (pages > 1){
+    const go = next => { hubPage = next; renderSportsHub(); };
+    const previous = hubButton("Previous","hub-prev",null,() => go(hubPage - 1));
+    const next = hubButton("Next","hub-next",null,() => go(hubPage + 1));
+    previous.disabled = hubPage === 0;
+    next.disabled = hubPage === pages - 1;
+    hubPagination.replaceChildren(previous,
+      sportsMatchText("span","",(from + 1) + "–" + Math.min(from + limit,items.length) + " of " + items.length + " " + noun),next);
+    if (hubPageFocus){
+      (hubPageFocus === "hub-next" && !next.disabled ? next : !previous.disabled ? previous : next).focus({preventScroll:true});
+      hubPageFocus = "";
+    }
+  }
+  return items.slice(from,from + limit);
+}
+let hubPageFocus = "";
+function hubTableLimit(){
+  return Math.max(5,Math.min(12,Math.floor((hubBody.clientHeight - 95) /
+    (window.innerWidth > window.innerHeight && window.innerHeight <= 650 ? 32 : 36))));
+}
+function hubCrestImage(src){
+  if (!src) return null;
+  const image = document.createElement("img");
+  image.className = "sports-crest"; image.alt = ""; image.src = src; image.loading = "lazy";
+  image.addEventListener("error",() => image.remove(),{once:true});
+  return image;
+}
+function hubTable(groups,{champions = false, united = false} = {}){
+  const group = groups.find(item => item.id === hubSection) || groups[0];
+  hubSection = group.id;
+  if (groups.length > 1){
+    const select = document.createElement("select");
+    select.setAttribute("aria-label","Group");
+    select.append(...groups.map(item => new Option(item.name,item.id,item.id === group.id,item.id === group.id)));
+    select.onchange = () => hubSelectSection(select.value);
+    hubSectionControls.append(select);
+  }
+  const limit = hubTableLimit();
+  if (united){
+    const index = group.rows.findIndex(row => row.id === sportsClubId);
+    if (index >= 0) hubSectionControls.append(hubButton("Jump to United","hub-united",null,() => {
+      hubPage = Math.floor(index / limit); renderSportsHub();
+    }));
+  }
+  const table = document.createElement("table");
+  table.className = "hub-table";
+  table.setAttribute("aria-label",group.name);
+  const head = table.createTHead().insertRow();
+  for (const [label,className,full] of [
+    ["#","hub-rank","Position"],["Club","",""],["P","hub-stat","Played"],["GD","hub-stat","Goal difference"],["Pts","hub-stat hub-points","Points"]
+  ]){
+    const cell = sportsMatchText("th",className,label);
+    cell.scope = "col";
+    if(full) cell.title = full;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const item of hubPageItems(group.rows,limit,"clubs")){
+    const row = body.insertRow();
+    if (item.id === sportsClubId) row.classList.add("hub-united");
+    if (champions && item.rank <= 8) row.classList.add("hub-auto");
+    else if (champions && item.rank <= 24) row.classList.add("hub-playoff");
+    row.append(sportsMatchText("td","hub-rank",item.rank));
+    const club = document.createElement("th");
+    club.scope = "row";
+    const badge = document.createElement("span");
+    badge.className = "hub-club";
+    const crest = hubCrestImage(item.crest);
+    if (crest) badge.append(crest);
+    badge.append(sportsMatchText("span","",item.name));
+    club.append(badge);
+    row.append(club, sportsMatchText("td","hub-stat",item.played),
+      sportsMatchText("td","hub-stat",item.difference),sportsMatchText("td","hub-stat hub-points",item.points));
+  }
+  hubBody.replaceChildren(table);
+  hubStatus.textContent = champions
+    ? "Places 1–8 advance to the round of 16. Places 9–24 enter the knockout play-offs."
+    : "";
+}
+function hubGameLine(card,label,game,result){
+  if (!game) return;
+  const line = sportsMatchText("p","hub-series-meta",label + " ");
+  const link = sportsMatchText("a","",sportsMatchup(game,result));
+  link.href = marketLink(game.href) || "https://www.espn.com/";
+  link.target = "_blank"; link.rel = "noopener noreferrer";
+  line.append(link);
+  line.append(document.createTextNode(" · " + (result ? sportsFixtureDay.format(game.at) : sportsFixtureTime(game))));
+  card.append(line);
+}
+function hubSeriesGroups(games){
+  const pairs = new Map();
+  for (const game of games){
+    const key = [game.homeId || game.home, game.awayId || game.away].sort().join("|");
+    if (!pairs.has(key)) pairs.set(key,[]);
+    pairs.get(key).push(game);
+  }
+  return [...pairs.values()];
+}
+function hubSeriesAggregate(legs){
+  const played = legs.filter(game => game.completed && game.homeScore !== null && game.awayScore !== null);
+  if (played.length !== 2) return "";
+  const home = played[0].homeId, away = played[0].awayId;
+  if (!home || !away) return "";
+  const totals = { [home]: 0, [away]: 0 };
+  for (const game of played){
+    if (!Object.hasOwn(totals,game.homeId) || !Object.hasOwn(totals,game.awayId)) return "";
+    totals[game.homeId] += parseInt(game.homeScore,10);
+    totals[game.awayId] += parseInt(game.awayScore,10);
+  }
+  return "Aggregate: " + played[0].home + " " + totals[home] + "–" + totals[away] + " " + played[0].away;
+}
+function hubSeriesCards(games,{ mode = "football", playoff = false, follow = [] } = {}){
+  const list = document.createElement("div");
+  list.className = "hub-series-grid";
+  const groups = mode === "football" && !playoff ? games.map(game => [game]) : hubSeriesGroups(games);
+  for (const legs of hubPageItems(groups,window.innerWidth > 660 ? 6 : 4,playoff ? "ties" : "matches")){
+    const completed = legs.filter(game => game.completed);
+    const latest = completed.at(-1), next = legs.find(game => !game.completed && (game.state === "in" || (game.state === "pre" && game.at >= Date.now())));
+    const example = legs[0];
+    const followed = follow.includes(example.homeId) || follow.includes(example.awayId);
+    const card = document.createElement("article");
+    card.className = "hub-series-card" + (followed ? " hub-followed" : "");
+    if (mode === "football" && !playoff){
+      sportsAddGame(card,example,{ result:example.completed });
+    } else {
+      card.append(sportsMatchText("h3","",example.home + " vs " + example.away));
+      const summary = mode === "football" ? hubSeriesAggregate(legs) : ([...legs].reverse().find(game => game.series)?.series || "");
+      if (summary) card.append(sportsMatchText("p","hub-series-meta",summary));
+      if (mode === "football" && /penalt/i.test(latest?.note || ""))
+        card.append(sportsMatchText("p","hub-series-meta",latest.note));
+      if (mode === "football") for (const [i,game] of legs.entries()){
+        hubGameLine(card,legs.length > 1 ? "Leg " + (i + 1) : (game.completed ? "Final score" : "Match"),game,game.completed);
+      }
+      else {
+        hubGameLine(card,"Latest",latest,true);
+        hubGameLine(card,"Next",next,false);
+      }
+    }
+    list.append(card);
+  }
+  hubBody.replaceChildren(list);
+}
+function hubTeamCard(data){
+  const card = document.createElement("section");
+  card.className = "hub-team-card";
+  const heading = sportsMatchText("h3","",data.team.displayName);
+  const logo = hubCrestImage(sportsCrest(data.team,"nba"));
+  if (logo) heading.prepend(logo);
+  card.append(heading);
+  const now = Date.now();
+  const sorted = data.games.slice().sort((a,b) => a.at - b.at);
+  const latest = sorted.filter(game => game.completed && game.at <= now).at(-1);
+  const next = sorted.find(game => game.state === "in" || (game.state === "pre" && game.at >= now));
+  if (next) sportsAddGame(card,{...next,category:next.phaseLabel || "NBA"},{ label:next.state === "in" ? "In progress" : "Next" });
+  else sportsEmpty(card,"No upcoming game listed.");
+  if (latest) sportsAddGame(card,{...latest,category:latest.phaseLabel || "NBA"},{ label:"Latest result", result:true });
+  else sportsEmpty(card,"No recent result listed.");
+  return card;
+}
+function hubChooseRound(stages){
+  if (hubSection && stages.some(stage => stage.id === hubSection)) return stages.find(stage => stage.id === hubSection);
+  const now = Date.now();
+  return stages.find(stage => stage.start <= now && stage.end > now)
+    || stages.find(stage => stage.start > now) || stages.at(-1);
+}
+function hubRoundSelect(stages,round){
+  if (!round) return;
+  hubSection = round.id;
+  const select = document.createElement("select");
+  select.setAttribute("aria-label","Round");
+  select.append(...stages.map(stage => new Option(stage.name,stage.id,stage.id === round.id,stage.id === round.id)));
+  select.onchange = () => hubSelectSection(select.value);
+  hubSectionControls.append(select);
+}
+function hubRenderValid(revision){
+  return revision === hubRenderRevision && $("sportsFixtures").classList.contains("open");
+}
+async function renderHubFootball(revision,league,cup){
+  const isUcl = league === "uefa.champions";
+  if (cup || isUcl){
+    const modes = cup ? [{id:"matches",name:"Matches"},{id:"table",name:"Groups"},{id:"knockouts",name:"Knockouts"}]
+      : [{id:"table",name:"League phase"},{id:"knockouts",name:"Knockouts"}];
+    hubControls(hubModeControls,modes,hubMode,hubSelectMode,"hub-mode-");
+  }
+  if (hubMode === "table"){
+    const groups = await hubStandings(league);
+    if (hubRenderValid(revision)) hubTable(groups,{champions:isUcl,united:league === "eng.1" || isUcl});
+    return;
+  }
+  if (hubMode === "matches"){
+    const now = Date.now();
+    const {games,partial} = await hubScoreboards("soccer",league,hubDates(now - 4 * hubDay,now + 7 * hubDay));
+    if (!hubRenderValid(revision)) return;
+    const upcoming = games.filter(game => !game.completed && game.at >= now - 4 * 3600000);
+    const recent = games.filter(game => game.completed && game.at <= now).reverse();
+    hubStatus.textContent = partial ? "Some match dates couldn’t load." : "Upcoming fixtures first, followed by recent results · Hong Kong time";
+    if (games.length) hubSeriesCards([...upcoming,...recent]);
+    else hubEmpty("No fixtures or recent results in this window.");
+    return;
+  }
+  const stages = (await hubSoccerCalendar(league)).filter(stage => !hubIsGroup(stage));
+  if (!hubRenderValid(revision)) return;
+  const round = hubChooseRound(stages);
+  hubRoundSelect(stages,round);
+  if (!round){
+    hubStatus.textContent = "";
+    hubEmpty("Knockout dates are not available yet.");
+    return;
+  }
+  const {games,partial} = await hubSoccerRound(league,round);
+  if (!hubRenderValid(revision)) return;
+  hubStatus.textContent = partial ? "Some dates couldn’t load. This round may be incomplete."
+    : "Match times in Hong Kong · Aggregate shown when both legs are final";
+  if (games.length) hubSeriesCards(games,{playoff:true});
+  else hubEmpty("Matchups for this round aren’t available yet.");
+}
+async function renderHubNba(revision){
+  hubControls(hubModeControls,[{id:"teams",name:"Followed teams"},{id:"playoffs",name:"Playoffs"}],hubMode,hubSelectMode,"hub-mode-");
+  const watchedResult = await Promise.allSettled([hubNbaWatched(),hubNbaTeam("9")]);
+  if (!hubRenderValid(revision)) return;
+  const watched = watchedResult[0].status === "fulfilled" ? watchedResult[0].value : "";
+  const warriors = watchedResult[1].status === "fulfilled" ? watchedResult[1].value : null;
+  const year = warriors?.year || (new Date().getUTCFullYear() + (new Date().getUTCMonth() >= 8 ? 1 : 0));
+  if (!hubNbaModeChosen && hubMode === "teams" && [3,4,5,6].includes(new Date().getUTCMonth())){
+    const window = await hubNbaPostCalendar(year).catch(() => null);
+    if (!hubRenderValid(revision)) return;
+    if (window && Date.now() >= window.start && Date.now() < window.end + 7 * hubDay){
+      hubMode = "playoffs"; hubNbaModeChosen = true; return renderSportsHub();
+    }
+  }
+  if (hubMode === "teams"){
+    const learned = watched && watched !== "9" ? await hubNbaTeam(watched).catch(() => null) : null;
+    if (!hubRenderValid(revision)) return;
+    const cards = document.createElement("div");
+    cards.className = "hub-team-grid";
+    if (warriors) cards.append(hubTeamCard(warriors));
+    if (learned) cards.append(hubTeamCard(learned));
+    hubBody.replaceChildren(cards);
+    if (!cards.children.length) hubEmpty("NBA team schedules are temporarily unavailable.");
+    hubStatus.textContent = (!warriors || (watched && watched !== "9" && !learned)) ? "Some team schedules couldn’t load."
+      : !watched ? "LeBron’s current team could not be confirmed. Warriors schedule shown."
+      : "Latest results and upcoming games · Hong Kong time";
+    return;
+  }
+  const window = await hubNbaPostCalendar(year);
+  if (!hubRenderValid(revision)) return;
+  const now = Date.now();
+  if (now < window.start - 7 * hubDay){
+    hubStatus.textContent = "";
+    hubEmpty("The postseason is not underway. The Play-In is scheduled to start " + sportsFixtureDay.format(window.start) + ".");
+    return;
+  }
+  const {games,partial} = await hubNbaPlayoffs(year,window);
+  if (!hubRenderValid(revision)) return;
+  const stages = hubNbaRounds.filter(round => games.some(game => hubNbaRound(game) === round))
+    .map(round => ({id:round,name:round}));
+  if (!stages.length){
+    hubStatus.textContent = "";
+    hubEmpty("Playoff matchups haven’t been published yet.");
+    return;
+  }
+  const current = games.filter(game => !game.completed && game.at >= now - 4 * 3600000)
+    .sort((a,b) => a.at - b.at)[0];
+  const selected = stages.find(stage => stage.id === hubSection) ||
+    stages.find(stage => current && stage.id === hubNbaRound(current)) || stages.at(-1);
+  hubRoundSelect(stages,selected);
+  hubStatus.textContent = partial ? "Some game dates couldn’t load. Series coverage may be incomplete."
+    : "Tipoff times in Hong Kong · Followed teams outlined";
+  hubSeriesCards(games.filter(game => hubNbaRound(game) === selected.id),
+    { mode:"nba", playoff:true, follow:["9",watched].filter(Boolean) });
+}
+
+async function renderSportsHub(){
+  const revision = ++hubRenderRevision;
+  const active = document.activeElement;
+  const previousKey = active?.dataset?.hubKey;
+  if (active === hubPagination.firstElementChild || active === hubPagination.lastElementChild) hubPageFocus = active?.dataset?.hubKey || "";
+  renderSportsHubTabs();
+  hubFixtureSection.hidden = hubView !== "fixtures";
+  $("sportsHubPanel").hidden = hubView === "fixtures";
+  if (hubView === "fixtures") return;
+  const league = hubView === "standings" ? hubLeague : hubView;
+  const cup = hubActiveCups.find(item => item.id === hubView);
+  hubControls(hubLeagueControls,hubView === "standings" ? hubLeagues : [],hubLeague,hubSelectLeague,"hub-league-");
+  hubModeControls.replaceChildren();
+  hubSectionControls.replaceChildren();
+  hubPagination.replaceChildren();
+  hubBody.classList.toggle("hub-swipe",hubView === "standings");
+  hubBody.scrollTop = 0;
+  hubStatus.textContent = "Loading sports data…";
+  hubBody.replaceChildren();
+  try {
+    if (hubView === "nba") await renderHubNba(revision);
+    else await renderHubFootball(revision,league,cup);
+    if (previousKey && !active.isConnected && document.activeElement === document.body && hubRenderValid(revision)){
+      for (const button of $("sportsFixtures").querySelectorAll("button")){
+        if (button.dataset.hubKey === previousKey && !button.disabled){ button.focus({preventScroll:true}); break; }
+      }
+    }
+  } catch {
+    if (!hubRenderValid(revision)) return;
+    hubStatus.textContent = "";
+    hubEmpty("This view is temporarily unavailable.");
+    hubBody.append(hubButton("Retry","hub-retry",null,renderSportsHub));
+  }
+}
+let hubTouch;
+hubBody.addEventListener("pointerdown", event => {
+  if (hubView === "standings" && event.pointerType === "touch" && event.isPrimary)
+    hubTouch = {id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+hubBody.addEventListener("pointercancel",() => { hubTouch = null; });
+hubBody.addEventListener("pointerup",event => {
+  if (hubView !== "standings" || hubTouch?.id !== event.pointerId) return;
+  const dx = event.clientX - hubTouch.x, dy = event.clientY - hubTouch.y;
+  hubTouch = null;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const i = hubLeagues.findIndex(league => league.id === hubLeague);
+  const next = hubLeagues[i + (dx < 0 ? 1 : -1)];
+  if (next) hubSelectLeague(next.id);
+});
+renderSportsHubTabs();
+hubFindCups().catch(() => {});
+setInterval(() => { if (!saverOn) hubFindCups().catch(() => {}); }, 60 * hubMinute);
+
+/* ---- Markets and fixtures sidebar tabs ---- */
+{
+  const deck = $("quickPanels");
+  const tabs = [...deck.querySelectorAll("[role=tab]")];
+  const panels = tabs.map(tab => $(tab.getAttribute("aria-controls")));
+  let selected = 0;
+  const select = (index, focus = false) => {
+    selected = index;
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].setAttribute("aria-hidden", String(!active));
+      panels[i].inert = !active;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target, true);
+    });
+  });
+
+  if (window.PointerEvent){
+    let gesture, skipClickUntil = 0;
+    const stack = deck.querySelector(".quick-panel-stack");
+    deck.addEventListener("pointerdown", () => { skipClickUntil = 0; }, true);
+    stack.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      if (event.pointerType === "mouse") return;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    stack.addEventListener("pointercancel", event => {
+      if (gesture?.id === event.pointerId) gesture = null;
+    });
+    stack.addEventListener("pointerup", event => {
+      if (gesture?.id !== event.pointerId) return;
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      gesture = null;
+      if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      skipClickUntil = performance.now() + 500;
+      const target = Math.max(0, Math.min(tabs.length - 1, selected + (dx < 0 ? 1 : -1)));
+      select(target, panels[selected].contains(document.activeElement));
+    });
+    deck.addEventListener("click", event => {
+      if (event.detail === 0 || performance.now() > skipClickUntil) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      skipClickUntil = 0;
+    }, true);
+  }
+}
+
 /* ---- edit MTR stations ---- */
 function mtrRow(st){
   const row = document.createElement("div");
@@ -1766,8 +3790,60 @@ $("mtrSave").onclick = () => {
   loadMTR();
 };
 { const box = document.querySelector(".mtr");
-  box.id = "mtrBox"; box.tabIndex = 0; box.setAttribute("role", "button"); box.setAttribute("aria-label", "MTR times. Tap and hold to change stations.");
-  pressable(box, () => toast("Tap and hold to change stations"), openMtrEditor); }
+  box.id = "mtrBox"; box.tabIndex = 0; box.setAttribute("role", "button"); box.setAttribute("aria-label", "MTR times. Open all trains or hold to change stations.");
+  box.setAttribute("aria-haspopup", "dialog");
+  box.setAttribute("aria-controls", "mtrDetails");
+  pressable(box, openMtrDetails, openMtrEditor); }
+
+function fitMtrPreview(){
+  const box = $("mtr-rows");
+  const bottom = box.getBoundingClientRect().bottom;
+  const items = [...box.children];
+  for (const [i,item] of items.entries()){
+    let hidden = item.getBoundingClientRect().bottom > bottom + 0.5;
+    if (item.classList.contains("stn") && items[i+1]){
+      hidden ||= items[i+1].getBoundingClientRect().bottom > bottom + 0.5;
+    }
+    item.classList.toggle("mtr-preview-hidden", hidden);
+    item.setAttribute("aria-hidden", String(hidden));
+  }
+}
+function refreshMtrDetails(){
+  if (!$("mtrDetails").classList.contains("open")) return;
+  const rows = $("mtrFullRows");
+  const items = [...$("mtr-rows").children].map(item => {
+    const clone = item.cloneNode(true);
+    clone.classList.remove("mtr-preview-hidden");
+    clone.removeAttribute("aria-hidden");
+    return clone;
+  });
+  rows.replaceChildren(...items);
+  $("mtrDetailsHelp").textContent = "Outlined times leave at least " + MTR_WALK_MINUTES + " minutes to walk." +
+    ($("mtrBox").classList.contains("stale") ? " These train times may be out of date." : "");
+}
+function openMtrDetails(){
+  if (!(S.mtr || []).some(item => MTR_LINES[item.line])){ openMtrEditor(); return; }
+  $("mtrDetails").classList.add("open");
+  refreshMtrDetails();
+  $("mtrDetailsClose").focus();
+}
+function closeMtrDetails(){
+  $("mtrDetails").classList.remove("open");
+  $("mtrBox").focus();
+}
+$("mtrDetailsClose").onclick = closeMtrDetails;
+$("mtrDetailsEdit").onclick = () => {
+  closeMtrDetails();
+  openMtrEditor();
+  $("mtrCancel").focus();
+};
+$("mtrDetails").addEventListener("keydown", event => marketDialogKeys(event, $("mtrDetails"), closeMtrDetails));
+new ResizeObserver(fitMtrPreview).observe($("mtr-rows"));
+new MutationObserver(() => {
+  fitMtrPreview();
+  refreshMtrDetails();
+}).observe($("mtr-rows"), { childList: true });
+
 
 /* ---- calendar: your own panel through the relay, or Google's calendar as a fallback ---- */
 const CAL_COLORS = { Teal: "#1D9E75", Purple: "#7F77DD", Coral: "#D85A30", Blue: "#378ADD", Amber: "#BA7517", Pink: "#D4537E", Green: "#639922", Grey: "#888780" };
@@ -1809,14 +3885,12 @@ function visibleEvents(){
 function renderCalendar(){
   const box = $("calbox"), list = $("calList");
   $("calDate").textContent = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Hong_Kong" });
-  box.querySelectorAll("iframe").forEach(n => n.remove());
+  box.classList.toggle("cal-compact", calMode !== "custom");
   if (calMode !== "custom"){
-    list.innerHTML = "";
     $("btn-cal").hidden = !S.calendarId;
-    if (!S.calendarId){ list.innerHTML = `<div class="cal-empty">Set up your calendar on the relay, or add your Google email in Settings.</div>`; return; }
-    const f = document.createElement("iframe");
-    f.className = "calframe"; f.title = "Today's calendar"; f.src = calUrl("AGENDA", false);
-    box.appendChild(f);
+    list.innerHTML = S.calendarId
+      ? '<div class="cal-summary cal-note">Open Google Calendar agenda</div>'
+      : '<div class="cal-summary cal-note">Set up your calendar in Settings</div>';
     return;
   }
   $("btn-cal").hidden = false;
@@ -1824,6 +3898,25 @@ function renderCalendar(){
   const t0 = hkMid(today), t1 = t0 + 86400000, t2 = t1 + 86400000;
   calEvents = visibleEvents();
   const idx = e => calEvents.indexOf(e);
+  if (list.clientHeight < 112){
+    const allDay = o.allDay ? calEvents.filter(e => e.allDay && e.startDate <= today && e.endDate > today) : [];
+    const timedToday = calEvents.filter(e => !e.allDay && e.start < t1 && e.end > t0).sort((a,b) => a.start - b.start);
+    const remaining = timedToday.filter(e => e.end > now);
+    const past = o.showPast ? timedToday.filter(e => e.end <= now).reverse() : [];
+    const summary = [...remaining, ...allDay, ...past];
+    const event = summary[0];
+    if (!event){
+      list.innerHTML = `<div class="cal-summary cal-note">${timedToday.length ? "No more events today" : "Nothing on today"}</div>`;
+      return;
+    }
+    const active = !event.allDay && event.start <= now && event.end > now;
+    const when = event.allDay ? "All day" : active ? "Now" : fmtTime(new Date(Math.max(t0, event.start)));
+    const color = calInfo(event.cal).color;
+    const more = summary.length > 1 ? `<span class="cal-count" aria-label="${summary.length - 1} more events">+${summary.length - 1}</span>` : "";
+    list.innerHTML = `<div class="cal-summary" data-ev="${idx(event)}" style="border-color:${color}">
+      <span class="cal-when">${when}</span><span class="cal-event-title" title="${esc(event.title)}">${esc(event.title)}</span>${more}</div>`;
+    return;
+  }
   let html = "";
   if (o.allDay) for (const e of calEvents.filter(e => e.allDay && e.startDate <= today && e.endDate > today)){
     const c = calInfo(e.cal);
@@ -1888,7 +3981,10 @@ function openEvent(i){
   $("evOverlay").classList.add("open"); evOpenedAt = Date.now();
 }
 function openAgenda(){
-  if (calMode !== "custom"){ $("calOverlay").classList.add("open"); setCalMode("AGENDA"); return; }
+  if (calMode !== "custom"){
+    if (!S.calendarId) return openCalEditor();
+    $("calOverlay").classList.add("open"); setCalMode("AGENDA"); return;
+  }
   calEvents = visibleEvents();
   const now = Date.now(), days = {};
   for (const e of calEvents){
@@ -2418,7 +4514,7 @@ async function refreshAll(){
   if (refreshing) return;
   refreshing = true; lastRefreshAll = Date.now();
   loadCalendar();
-  await Promise.allSettled([loadWeather(), loadBuses(), loadMTR(), acRefresh()]);
+  await Promise.allSettled([loadWeather(), loadBuses(), loadMTR(), acRefresh(), refreshMarketBtc(), refreshMarketNews(), refreshMarketEquities(), loadSportsFixtures(true)]);
   refreshing = false;
 }
 const closeMenu = () => { $("menu").hidden = true; $("btn-menu").setAttribute("aria-expanded", "false"); };
@@ -2516,8 +4612,8 @@ const TOUR = [
   { el: "#holiday", title: "Public holidays", text: "The next public holiday and how far away it is. Tap for the full list, with long weekends marked." },
   { el: "#wxBox", title: "Weather", text: "Tap for today, tomorrow and the week ahead. When there's a warning, tap its tag for the Observatory's full statement." },
   { el: ".bus", title: "Bus panels", text: "Tap for the next three buses, tap and hold to change routes and stops.", keys: () => [keyRow(KEY.next, "Next bus, live"), keyRow(KEY.soon, "Two minutes or less"), keyRow(KEY.sched, "Timetable estimate"), keyRow(KEY.stale, "Out of date"), keyRow(KEY.night, "Overnight route")] },
-  { el: "#mtrBox", title: "MTR", text: "Upcoming trains at your stations. Outlined times leave at least 10 minutes to walk. Tap and hold to choose stations and directions." },
-  { el: "#calbox", title: "Calendar", text: "Tap an event for details, anywhere else for the next three weeks. Tap and hold to choose what it shows.", keys: () => [keyRow(KEY.calNow, "Happening now"), keyRow(KEY.calSoon, "Starting within 15 minutes")] },
+  { el: "#mtrBox", title: "MTR", text: `Tap to see all trains. Outlined times leave at least ${MTR_WALK_MINUTES} minutes to walk. Tap and hold to edit stations and directions.` },
+  { el: "#calbox", title: "Calendar", text: "Tap to open your agenda or tap an event for details. Tap and hold to choose what it shows.", keys: () => [keyRow(KEY.calNow, "Happening now"), keyRow(KEY.calSoon, "Starting within 15 minutes")] },
   { el: ".bottom", title: "Buttons", text: "Switch each aircon on or off, or all of them at once. More has Refresh, How to use, this tour and Settings.", keys: () => [keyRow(KEY.acOn, "That aircon is on")] }
 ];
 let tourSteps = [], tourI = 0;

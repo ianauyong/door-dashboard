@@ -792,6 +792,17 @@ html[data-theme="dark"] .market-move.down { color:#ff8d87; }
   .sports-hub-tabs{margin-bottom:6px}.hub-panel{gap:4px}
 }
 
+
+.sports-dialog .ov-head{align-items:center}
+.sports-dialog .ov-head #sportsClose{min-height:48px;padding-inline:18px}
+.hub-table .hub-stat{width:clamp(27px, 5.7vw, 72px)}
+.hub-body[tabindex]:focus-visible{outline:2px solid var(--soon);outline-offset:-2px}
+@media (max-width:420px){
+  .hub-table .hub-stat{width:26px}
+  .hub-table th,.hub-table td{padding-inline:3px;font-size:12px}
+  .hub-table .hub-club .sports-crest{width:17px;height:17px}
+  .sports-dialog .ov-head #sportsClose{padding-inline:9px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -987,7 +998,7 @@ html[data-theme="dark"] .market-move.down { color:#ff8d87; }
 
 <div class="overlay sports-dialog" id="sportsFixtures" role="dialog" aria-modal="true" aria-labelledby="sportsFixturesTitle">
   <div class="sports-shell">
-    <div class="ov-head"><h2 id="sportsFixturesTitle">Fixtures &amp; results</h2><button class="btn" id="sportsClose" type="button">Close</button></div>
+    <div class="ov-head"><h2 id="sportsFixturesTitle">Fixtures &amp; results</h2><button class="btn" id="sportsClose" type="button">Back to dashboard</button></div>
 
     <nav class="sports-hub-tabs" id="sportsHubTabs" aria-label="Sports views"></nav>
     <div class="hub-panel" id="sportsHubPanel" hidden>
@@ -3057,6 +3068,19 @@ function closeSportsFixtures(){
   (hubOpeningControl?.isConnected ? hubOpeningControl : $("sportsTile")).focus();
 }
 $("sportsClose").onclick = closeSportsFixtures;
+const sportsBackdrop = $("sportsFixtures");
+const sportsBlankAreas = ".sports-dialog, .sports-shell, .ov-head, .sports-hub-tabs, .sports-board, .hub-panel, .hub-controls, .hub-body, .hub-pagination, .hub-series-grid, .hub-team-grid";
+let sportsBackdropPress;
+sportsBackdrop.addEventListener("pointerdown", event => {
+  sportsBackdropPress = event.isPrimary && event.button === 0 && event.target.matches(sportsBlankAreas)
+    ? { target: event.target, x: event.clientX, y: event.clientY } : null;
+});
+sportsBackdrop.addEventListener("pointercancel", () => { sportsBackdropPress = null; });
+sportsBackdrop.addEventListener("click", event => {
+  const press = sportsBackdropPress;
+  sportsBackdropPress = null;
+  if (press?.target === event.target && Math.hypot(event.clientX - press.x,event.clientY - press.y) < 10) closeSportsFixtures();
+});
 $("sportsFixtures").addEventListener("keydown", event => marketDialogKeys(event, $("sportsFixtures"), closeSportsFixtures));
 renderSportsFixtures();
 loadSportsFixtures();
@@ -3105,7 +3129,9 @@ function hubStandings(league){
         const rowValue = key => stats[key]?.displayValue || String(stats[key]?.value ?? "—");
         return { id: String(entry.team?.id || ""), name: entry.team?.shortDisplayName || entry.team?.displayName || "—",
           crest: sportsCrest(entry.team, "soccer"), rank: Number(stats.rank?.value) || index + 1,
-          played: rowValue("gamesPlayed"), difference: rowValue("pointDifferential"), points: rowValue("points") };
+          played: rowValue("gamesPlayed"), won: rowValue("wins"), drawn: rowValue("ties"), lost: rowValue("losses"),
+          goalsFor: rowValue("pointsFor"), goalsAgainst: rowValue("pointsAgainst"),
+          difference: rowValue("pointDifferential"), points: rowValue("points") };
       }).sort((a,b) => a.rank - b.rank)
     }));
     if (!groups.length) throw new Error("Standings are unavailable");
@@ -3357,10 +3383,6 @@ function hubPageItems(items,limit,noun){
   return items.slice(from,from + limit);
 }
 let hubPageFocus = "";
-function hubTableLimit(){
-  return Math.max(5,Math.min(12,Math.floor((hubBody.clientHeight - 95) /
-    (window.innerWidth > window.innerHeight && window.innerHeight <= 650 ? 32 : 36))));
-}
 function hubCrestImage(src){
   if (!src) return null;
   const image = document.createElement("img");
@@ -3378,27 +3400,27 @@ function hubTable(groups,{champions = false, united = false} = {}){
     select.onchange = () => hubSelectSection(select.value);
     hubSectionControls.append(select);
   }
-  const limit = hubTableLimit();
-  if (united){
-    const index = group.rows.findIndex(row => row.id === sportsClubId);
-    if (index >= 0) hubSectionControls.append(hubButton("Jump to United","hub-united",null,() => {
-      hubPage = Math.floor(index / limit); renderSportsHub();
-    }));
-  }
+
   const table = document.createElement("table");
   table.className = "hub-table";
   table.setAttribute("aria-label",group.name);
   const head = table.createTHead().insertRow();
+  const columns = [
+    ["P","played","Played"],["W","won","Won"],["D","drawn","Drawn"],["L","lost","Lost"],
+    ["GF","goalsFor","Goals for"],["GA","goalsAgainst","Goals against"],
+    ["GD","difference","Goal difference"],["Pts","points","Points"]
+  ];
   for (const [label,className,full] of [
-    ["#","hub-rank","Position"],["Club","",""],["P","hub-stat","Played"],["GD","hub-stat","Goal difference"],["Pts","hub-stat hub-points","Points"]
+    ["#","hub-rank","Position"],["Club","",""],
+    ...columns.map(([label,key,full]) => [label,key === "points" ? "hub-stat hub-points" : "hub-stat",full])
   ]){
     const cell = sportsMatchText("th",className,label);
     cell.scope = "col";
-    if(full) cell.title = full;
+    if (full){ cell.title = full; cell.setAttribute("aria-label",full); }
     head.append(cell);
   }
   const body = table.createTBody();
-  for (const item of hubPageItems(group.rows,limit,"clubs")){
+  for (const item of group.rows){
     const row = body.insertRow();
     if (item.id === sportsClubId) row.classList.add("hub-united");
     if (champions && item.rank <= 8) row.classList.add("hub-auto");
@@ -3412,10 +3434,17 @@ function hubTable(groups,{champions = false, united = false} = {}){
     if (crest) badge.append(crest);
     badge.append(sportsMatchText("span","",item.name));
     club.append(badge);
-    row.append(club, sportsMatchText("td","hub-stat",item.played),
-      sportsMatchText("td","hub-stat",item.difference),sportsMatchText("td","hub-stat hub-points",item.points));
+    row.append(club,...columns.map(([,key]) =>
+      sportsMatchText("td",key === "points" ? "hub-stat hub-points" : "hub-stat",item[key])));
   }
   hubBody.replaceChildren(table);
+  hubBody.tabIndex = 0;
+  hubBody.setAttribute("role","region");
+  hubBody.setAttribute("aria-label",group.name + " standings");
+  const unitedRow = table.querySelector(".hub-united");
+  if (united && unitedRow) hubSectionControls.append(hubButton("Jump to United","hub-united",null,() => {
+    hubBody.scrollTop += unitedRow.getBoundingClientRect().top - hubBody.getBoundingClientRect().top - table.tHead.offsetHeight;
+  }));
   hubStatus.textContent = champions
     ? "Places 1–8 advance to the round of 16. Places 9–24 enter the knockout play-offs."
     : "";
@@ -3629,6 +3658,9 @@ async function renderSportsHub(){
   hubSectionControls.replaceChildren();
   hubPagination.replaceChildren();
   hubBody.classList.toggle("hub-swipe",hubView === "standings");
+  hubBody.removeAttribute("tabindex");
+  hubBody.removeAttribute("role");
+  hubBody.removeAttribute("aria-label");
   hubBody.scrollTop = 0;
   hubStatus.textContent = "Loading sports data…";
   hubBody.replaceChildren();
